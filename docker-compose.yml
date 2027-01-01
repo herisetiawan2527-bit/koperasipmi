@@ -1,0 +1,71 @@
+# Semua nilai dibaca dari berkas .env di folder yang sama (salin dari .env.example).
+name: koperasi-pmi
+
+x-aplikasi: &aplikasi
+  build: .
+  image: koperasi-pmi-banyumas:${APP_VERSION:-latest}
+  restart: unless-stopped
+  env_file: .env
+  volumes:
+    - berkas:/var/www/html/storage/app
+  security_opt:
+    - no-new-privileges:true
+  logging: &catatan
+    driver: json-file
+    options: { max-size: 10m, max-file: "5" }
+
+services:
+  aplikasi:
+    <<: *aplikasi
+    environment:
+      APP_KEY: ${APP_KEY:?Isi APP_KEY di .env}
+      PHP_MEMORY_LIMIT: ${PHP_MEMORY_LIMIT:-256M}
+      PHP_FPM_PM_MAX_CHILDREN: ${PHP_PROSES_MAKS:-20}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    depends_on:
+      database: { condition: service_healthy }
+
+  penjadwal:
+    <<: *aplikasi
+    command: ["php", "artisan", "schedule:work"]
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f schedule:work > /dev/null"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      aplikasi: { condition: service_healthy }
+
+  database:
+    image: ${DB_IMAGE:-mariadb:11.8}
+    restart: unless-stopped
+    # Nama MYSQL_* dikenali oleh image MariaDB maupun MySQL.
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-koperasi}
+      MYSQL_USER: ${DB_USERNAME:-koperasi}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Isi DB_PASSWORD di .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Isi DB_ROOT_PASSWORD di .env}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+07:00
+      - --max-connections=${DB_KONEKSI_MAKS:-100}
+      - --innodb-buffer-pool-size=${DB_BUFFER_POOL:-512M}
+      - --max-allowed-packet=64M
+    ports:
+      # Hanya bisa dijangkau dari server itu sendiri.
+      - "127.0.0.1:${DB_PORT_LOKAL:-33060}:3306"
+    volumes:
+      - data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "if command -v healthcheck.sh > /dev/null; then healthcheck.sh --connect --innodb_initialized; else mysqladmin ping -h 127.0.0.1 -u\"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\"; fi"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+    logging: *catatan
+
+volumes:
+  data:
+  berkas:

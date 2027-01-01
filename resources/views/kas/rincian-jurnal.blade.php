@@ -1,0 +1,4 @@
+<x-rinci :baris="array_values(array_filter([['Tanggal', tgl($j->tanggal)], ['Sumber', App\Support\Sumber::nama($j->sumber)], $j->referensi ? ['Referensi', $j->referensi] : null, $asal ? ['Membalik jurnal', $asal] : null, $j->pembalik ? ['Dibatalkan oleh', $j->pembalik->nomor] : null, ['Dicatat oleh', $j->user->name]]))"/>
+<div class="gulir dalam"><table><thead><tr><th>Akun</th><th class="kanan">Debit</th><th class="kanan">Kredit</th></tr></thead><tbody>
+@foreach ($j->baris as $b)<tr><td @class(['pl-6' => $b->kredit])><small>{{ $b->akun_kode }}</small> {{ $b->akun->nama }}</td><td class="kanan angka">{{ $b->debit ? rp($b->debit) : '-' }}</td><td class="kanan angka">{{ $b->kredit ? rp($b->kredit) : '-' }}</td></tr>@endforeach
+</tbody><tfoot><tr><td>Total</td><td class="kanan angka">{{ rp($j->baris->sum('debit')) }}</td><td class="kanan angka">{{ rp($j->baris->sum('kredit')) }}</td></tr></tfoot></table></div>

@@ -1,0 +1,1 @@
+@include('errors.galat', ['judul' => 'Tidak punya izin', 'isi' => $exception->getMessage() && $exception->getMessage() !== 'This action is unauthorized.' ? $exception->getMessage() : 'Akun Anda tidak punya izin untuk membuka halaman ini.'])

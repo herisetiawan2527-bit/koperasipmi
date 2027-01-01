@@ -1,0 +1,2 @@
+@props(['jenis', 'id', 'ubah' => true])
+@if (auth()->user()->superAdmin())<span class="koreksi">@if ($ubah)<button type="button" class="ikon" title="Ubah, khusus Super Admin" aria-label="Ubah" data-jendela="{{ url("koreksi/$jenis/$id/ubah") }}"><x-ikon n="pena"/></button>@endif<button type="button" class="ikon" title="Hapus permanen, khusus Super Admin" aria-label="Hapus" data-jendela="{{ url("koreksi/$jenis/$id/hapus") }}"><x-ikon n="sampah"/></button></span>@endif
