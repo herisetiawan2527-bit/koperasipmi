@@ -20,7 +20,7 @@ class ShuController extends Controller
 
     private function tahun(Request $r): int
     {
-        return min(max($r->integer('tahun') ?: now()->year, 2000), now()->year + 1);
+        return min(max($r->integer('tahun') ?: $this->s->tahunKerja(), 2000), now()->year + 1);
     }
 
     // --- Pengaturan alokasi per tahun ------------------------------------------------------------

@@ -2,7 +2,7 @@
 @section('isi')
 @php($u = auth()->user())
 @php($boleh = $s && $s->status === 'Disahkan' && ($u->boleh('shu.tambah') || $u->boleh('shu.ubah') || $u->boleh('shu.setujui')))
-<x-judul h="Pembayaran SHU anggota" p="Bayar sekaligus atau per anggota, secara tunai, transfer, atau dipindahkan langsung ke tabungan anggota."/>
+<x-judul h="Pembayaran SHU anggota"/>
 @if (! $s)
 <p class="awas">Belum ada SHU yang disahkan Ketua. Sahkan SHU lebih dulu di menu <a href="/shu/pengesahan">Pengesahan</a>.</p>
 @else

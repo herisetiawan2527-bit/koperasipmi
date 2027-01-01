@@ -1,7 +1,7 @@
 @extends('layout')
 @section('isi')
 @php($u = auth()->user())
-<x-judul h="Top up pinjaman" p="Pinjaman lama dilunasi dari pinjaman baru, dan anggota menerima selisihnya. Semua langkah dibukukan sekaligus."/>
+<x-judul h="Top up pinjaman"/>
 <x-tab :kini="$tab" :isi="['baru' => 'Pengajuan baru', 'daftar' => 'Daftar dan persetujuan'.($menunggu ? ' ('.$menunggu.')' : ''), 'riwayat' => 'Riwayat ('.$selesai.')', 'pelunasan' => 'Pelunasan dipercepat']"/>
 @if ($tab === 'baru')
     @if ($formulir)<x-borang :isi="$formulir"/>@else<p class="kabar">Peran akun Anda tidak punya izin membuat pengajuan top up.</p>@endif

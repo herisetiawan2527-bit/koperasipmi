@@ -23,7 +23,7 @@ class JurnalController extends Controller
 
             return view('kas.jurnal', ['tab' => $tab, 'jumlah' => $n, 'baris' => $baris, 'banyakJurnal' => Jurnal::count()]);
         }
-        $bulan = $r->boolean('semua') ? null : (preg_match('/^\d{4}-\d{2}$/', (string) $r->input('bulan')) ? $r->input('bulan') : substr(hari_ini(), 0, 7));
+        $bulan = $r->boolean('semua') ? null : (preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', (string) $r->input('bulan')) ? $r->input('bulan') : substr(hari_ini(), 0, 7));
         $q = Jurnal::query()->when($bulan, fn ($q) => $q->whereBetween('tanggal', ["$bulan-01", date('Y-m-t', strtotime("$bulan-01"))]))->when($r->input('sumber'), fn ($q, $s) => $q->where('sumber', $s))
             ->when($cari !== '', fn ($q) => $q->where(fn ($q) => $q->where('nomor', 'like', "%$cari%")->orWhere('keterangan', 'like', "%$cari%")->orWhere('referensi', 'like', "%$cari%")
                 ->orWhereHas('baris', fn ($q) => $q->where('akun_kode', 'like', "$cari%")->orWhereHas('akun', fn ($q) => $q->where('nama', 'like', "%$cari%")))));
@@ -58,7 +58,7 @@ class JurnalController extends Controller
 
     public function formTambah()
     {
-        return $this->jendela(['judul' => 'Tambah jurnal umum manual', 'teks' => 'Pastikan total debit sama dengan total kredit sebelum menyimpan.', 'tombol' => 'Simpan jurnal', 'kolom' => 'dua', 'isian' => [
+        return $this->jendela(['judul' => 'Tambah jurnal umum manual', 'tombol' => 'Simpan jurnal', 'kolom' => 'dua', 'isian' => [
             Isian::tanggal(), Isian::teks('keterangan', 'Keterangan', contoh: 'Contoh: penyesuaian beban listrik bulan berjalan'), Isian::teks('referensi', 'Referensi atau no. bukti', wajib: false, contoh: 'Contoh: BKT-012 atau Memo'),
         ], 'sisip' => self::sisip()]);
     }
@@ -72,7 +72,7 @@ class JurnalController extends Controller
 
     public function formUbah(Jurnal $jurnal)
     {
-        return $this->jendela(['judul' => "Edit atau koreksi jurnal {$jurnal->nomor}", 'teks' => 'Jurnal lama dibalik, lalu dibuat jurnal pengganti, sehingga jejaknya tetap bisa diaudit.', 'tombol' => 'Simpan koreksi', 'kolom' => 'dua', 'isian' => [
+        return $this->jendela(['judul' => "Edit atau koreksi jurnal {$jurnal->nomor}", 'teks' => 'Jurnal lama dibalik, lalu dibuat jurnal pengganti.', 'tombol' => 'Simpan koreksi', 'kolom' => 'dua', 'isian' => [
             Isian::tanggal('tanggal', 'Tanggal', $jurnal->tanggal), Isian::teks('keterangan', 'Keterangan', $jurnal->keterangan), Isian::teks('referensi', 'Referensi atau no. bukti', $jurnal->referensi, wajib: false), Isian::alasan('Alasan koreksi', 'Contoh: salah pilih kode akun beban'),
         ], 'sisip' => self::sisip($jurnal)]);
     }
@@ -86,7 +86,7 @@ class JurnalController extends Controller
 
     public function formBalik(Jurnal $jurnal)
     {
-        return $this->jendela(['judul' => "Batalkan jurnal {$jurnal->nomor}", 'teks' => 'Sistem membuat jurnal pembalik agar saldo tetap seimbang dan tercatat di audit.', 'tombol' => 'Buat jurnal pembalik', 'bahaya' => true, 'pratinjau' => true, 'ringkas' => [['Keterangan', $jurnal->keterangan], ['Tanggal', tgl($jurnal->tanggal)], ['Nominal', rp($jurnal->total), 1]], 'isian' => [Isian::alasan('Alasan pembatalan', 'Contoh: entri ganda atau nominal salah')]]);
+        return $this->jendela(['judul' => "Batalkan jurnal {$jurnal->nomor}", 'teks' => 'Jurnal lama tidak dihapus, tetapi dibalik.', 'tombol' => 'Buat jurnal pembalik', 'bahaya' => true, 'pratinjau' => true, 'ringkas' => [['Keterangan', $jurnal->keterangan], ['Tanggal', tgl($jurnal->tanggal)], ['Nominal', rp($jurnal->total), 1]], 'isian' => [Isian::alasan('Alasan pembatalan', 'Contoh: entri ganda atau nominal salah')]]);
     }
 
     public function balik(Request $r, Jurnal $jurnal)

@@ -6,6 +6,7 @@ use App\Http\Middleware\HeaderAman;
 use App\Http\Middleware\Izin;
 use App\Http\Middleware\Pratinjau;
 use App\Support\Ditolak;
+use Carbon\Exceptions\InvalidFormatException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -28,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         }
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->dontReport(Ditolak::class);
+        $exceptions->dontReport([Ditolak::class, InvalidFormatException::class]);
+        $exceptions->map(InvalidFormatException::class, fn () => new Ditolak('Tanggal tidak valid.'));
         $exceptions->render(fn (Ditolak $e, Request $r) => $r->expectsJson() ? response()->json(['message' => $e->getMessage()], 422) : back(fallback: '/')->withInput()->with('galat', $e->getMessage()));
     })->create();

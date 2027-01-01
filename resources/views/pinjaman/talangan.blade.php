@@ -1,7 +1,7 @@
 @extends('layout')
 @section('isi')
 @php($u = auth()->user())
-<x-judul h="Talangan anggota" p="Bisa dilunasi sekaligus atau dibayar sebagian, dengan jurnal otomatis setiap kali membayar."/>
+<x-judul h="Talangan anggota"/>
 <x-tab :kini="$tab" :isi="['baru' => 'Pengajuan baru', 'daftar' => 'Daftar dan tindakan'.($terbuka ? ' ('.$terbuka.')' : ''), 'pembayaran' => 'Riwayat pembayaran ('.$banyak.')']"/>
 @if ($tab === 'baru')
 <div class="kisi k2">

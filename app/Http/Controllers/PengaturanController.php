@@ -63,7 +63,7 @@ class PengaturanController extends Controller
         $terpakai = Akun::where('kode', 'like', '21%')->pluck('kode')->all();
         $saran = collect(range(2103, 2189))->first(fn ($k) => ! in_array((string) $k, $terpakai, true));
 
-        return $this->jendela(['judul' => 'Tambah jenis tabungan baru', 'teks' => 'Jenis tabungan baru dicatat sebagai kewajiban dan otomatis membuat akun baru pada Daftar akun.', 'tombol' => 'Simpan jenis', 'kolom' => 'dua', 'isian' => [
+        return $this->jendela(['judul' => 'Tambah jenis tabungan baru', 'teks' => 'Akunnya ikut dibuat di Daftar akun sebagai kewajiban.', 'tombol' => 'Simpan jenis', 'kolom' => 'dua', 'isian' => [
             Isian::teks('kode', 'Kode jenis', contoh: 'Misal: qurban'), Isian::teks('akun_kode', 'Kode akun', (string) $saran, 'Empat angka, diawali 21.'), Isian::teks('nama', 'Nama tabungan', contoh: 'Misal: Tabungan Qurban'),
             Isian::uang('nominal', 'Nominal bawaan (Rp)'), Isian::tanggal('berlaku_mulai', 'Berlaku mulai', maks: null), Isian::centang('hanya_aktif', 'Batasi hanya untuk anggota Aktif (bukan Penabung)'),
         ]]);

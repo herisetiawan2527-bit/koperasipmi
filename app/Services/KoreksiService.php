@@ -149,6 +149,7 @@ class KoreksiService
     private function buangTopup(int $id, string $alasan): string
     {
         $t = Topup::with('baru')->findOrFail($id);
+        Ditolak::bila($t->pinjaman_baru_id && Topup::where('pinjaman_lama_id', $t->pinjaman_baru_id)->exists(), 'Pinjaman hasil top up ini dipakai pengajuan top up berikutnya. Hapus top up yang lebih baru dulu.');
         if ($t->status === 'Selesai') {
             $this->pinjaman->batalkanTopup($id, $alasan);
         }
@@ -268,7 +269,7 @@ class KoreksiService
         Ditolak::bila(! in_array($status, ['Diajukan', 'Disetujui', 'Berjalan'], true), "Pinjaman ini sudah $status.");
         Ditolak::bila($p->sisa_pokok !== $p->pokok || $p->angsuran_dibayar > 0, 'Pinjaman ini sudah pernah diangsur. Hapus dulu pembayarannya, atau perbaiki pembayaran itu di menu Angsuran.');
         $this->buangPinjaman($id, $alasan);
-        $baru = $this->pinjaman->ajukan($p->anggota_id, $n['nominal'], (int) $n['tenor'], $n['tanggal'], $n['akun'], $n['keterangan'] ?? null);
+        $baru = $this->pinjaman->ajukan($p->anggota_id, $n['nominal'], (int) $n['tenor'], $n['tanggal'], $n['akun'], $n['keterangan'] ?? null, $p->only(['jasa_persen', 'bulat']));
         if ($status !== 'Diajukan') {
             $this->pinjaman->putuskan($baru->id, true, null, max($n['tanggal'], $p->tanggal_setuju));
         }
@@ -298,7 +299,7 @@ class KoreksiService
         $nama = $this->buangTopup($id, $alasan);
         $baru = $this->pinjaman->ajukanTopup($t->pinjaman_lama_id, $n['nominal'], (int) $n['tenor'], $n['tanggal'], $n['akun'], $n['keterangan'] ?? null, $t->status === 'Draf');
         if ($t->status === 'Selesai') {
-            $this->pinjaman->putuskanTopup($baru->id, true, null, max($n['tanggal'], $t->tanggal_setuju), $n['tanggal_cair'] ?: $t->tanggal_cair, $n['akun']);
+            $this->pinjaman->putuskanTopup($baru->id, true, null, max($n['tanggal'], $t->tanggal_setuju), $n['tanggal_cair'] ?: $t->tanggal_cair, $n['akun'], $t->baru->only(['jasa_persen', 'bulat']));
             Pinjaman::whereKey($baru->fresh()->pinjaman_baru_id)->update(['nomor' => $t->baru->nomor]);
         }
         Topup::whereKey($baru->id)->update(['nomor' => $t->nomor, 'dibuat_oleh' => $t->dibuat_oleh]);
@@ -313,7 +314,7 @@ class KoreksiService
         Ditolak::bila(! in_array($status, ['Diajukan', 'Disetujui', 'Berjalan'], true), "Talangan ini sudah $status.");
         Ditolak::bila($t->pokok_dibayar + $t->jasa_dibayar > 0, 'Talangan ini sudah pernah dibayar. Hapus dulu pembayarannya.');
         $this->buangTalangan($id, $alasan);
-        $baru = $this->talangan->ajukan($t->anggota_id, $n['nominal'], $n['tanggal'], $n['akun'], $n['keterangan'] ?: $t->keperluan, $t->metode, $t->rencana_potongan, $t->catatan);
+        $baru = $this->talangan->ajukan($t->anggota_id, $n['nominal'], $n['tanggal'], $n['akun'], $n['keterangan'] ?: $t->keperluan, $t->metode, $t->rencana_potongan, $t->catatan, $t->only(['jasa_persen', 'hari']));
         if ($status !== 'Diajukan') {
             $this->talangan->putuskan($baru->id, true, null, max($n['tanggal'], $t->tanggal_setuju));
         }

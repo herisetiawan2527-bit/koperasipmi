@@ -1,7 +1,7 @@
 @extends('layout')
 @section('isi')
 @php($u = auth()->user())
-<x-judul h="Jurnal umum dan lacak transaksi" p="Catat jurnal penyesuaian, tinjau debit dan kredit, dan lacak seluruh transaksi lintas modul dalam satu layar.">
+<x-judul h="Jurnal umum">
     @if ($tab === 'jurnal')@can('laporan.cetak')<a class="btn garis" href="/cetak/daftar-jurnal?{{ $bulan ? "mode=bulan&bulan=$bulan" : 'mode=tahun&tahun='.date('Y') }}&sumber={{ request('sumber') }}"><x-ikon n="cetak"/>Cetak / PDF</a>@endcan @endif
     @can('kas_bank.tambah')<button type="button" class="btn" data-jendela="/kas/jurnal-umum/tambah"><x-ikon n="tambah"/>Tambah jurnal umum</button>@endcan
 </x-judul>
@@ -20,13 +20,13 @@
         <td><div class="sel"><x-jurnal :id="$j->id"/>@if ($j->sumber === 'umum')@if (! $j->pembalik_exists)@can('kas_bank.ubah')<button type="button" class="btn garis mini" data-jendela="/kas/jurnal-umum/{{ $j->id }}/ubah">Edit</button>@endcan @can('kas_bank.batalkan')<button type="button" class="btn garis mini" data-jendela="/kas/jurnal-umum/{{ $j->id }}/balik">Batalkan</button>@endcan @endif<x-koreksi jenis="jurnal" :id="$j->id" :ubah="! $j->pembalik_exists"/>@endif</div></td></tr>
     @endforeach
     </x-tabel>{{ $daftar->links() }}
-    <p class="kecil">Jurnal manual yang diedit atau dibatalkan selalu menghasilkan jurnal pembalik, supaya buku besar dan laporan SAK EP tetap seimbang dan dapat diaudit. Jurnal otomatis diubah dari menu asalnya.</p>
+    <p class="kecil">Jurnal dari transaksi diubah lewat menu asalnya.</p>
 </div>
 @else
 <div class="kotak">
     <form class="saring" method="get"><input type="hidden" name="tab" value="lacak"><label class="lebar">Cari anggota, nomor transaksi, atau keterangan<input type="search" name="cari" value="{{ request('cari') }}" placeholder="Cari nama anggota, no. pinjaman, keterangan"></label>
         <label>Modul<select name="modul" data-kirim><option value="">Semua modul</option>@foreach (App\Support\Sumber::MODUL as $k => [$l])<option value="{{ $k }}" @selected(request('modul') === $k)>{{ $l }}</option>@endforeach</select></label><label>Bulan, boleh kosong<input type="month" name="bulan" value="{{ request('bulan') }}" data-kirim></label></form>
-    <p class="kecil">Menampilkan {{ number_format($jumlah, 0, ',', '.') }} transaksi dari seluruh modul. Tombol mata membuka jurnalnya, tombol Buka menuju menu asalnya.</p>
+    <p class="kecil">Menampilkan {{ number_format($jumlah, 0, ',', '.') }} transaksi.</p>
     <x-tabel :kolom="['Tanggal', 'Modul', 'Referensi', 'Pihak atau anggota', 'Keterangan', '>Nominal', 'Status', '>Aksi']" :isi="$baris" kosong="Tidak ada transaksi yang cocok dengan filter.">
     @foreach ($baris as $b)@php($m = App\Support\Sumber::MODUL[$b->modul])<tr><td>{{ tgl($b->tanggal) }}</td><td>{{ $m[0] }}</td><td><b>{{ $b->referensi }}</b></td><td>{{ $b->pihak }}</td><td>{{ $b->keterangan }}</td><td class="kanan angka"><b>{{ rp((int) $b->nominal) }}</b></td><td><x-cap :s="$b->status"/></td><td><div class="sel"><x-jurnal :id="$b->jurnal_id"/><a class="btn garis mini" href="/{{ $m[1] }}">Buka</a></div></td></tr>@endforeach
     </x-tabel>

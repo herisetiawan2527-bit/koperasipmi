@@ -1,6 +1,6 @@
 @extends('layout')
 @section('isi')
-<x-judul h="Cocokkan saldo kas dan bank" p="Masukkan hasil hitung uang kas dan saldo akhir rekening koran, lalu bandingkan dengan saldo buku dari jurnal."/>
+<x-judul h="Cocokkan saldo"/>
 @if ($formulir)<x-borang :isi="$formulir"/>@endif
 <div class="kotak jarak"><h2>Riwayat pencocokan saldo</h2>
     <x-tabel :kolom="['Tanggal', '>Selisih kas', '>Selisih bank', 'Catatan', 'Oleh', '>Aksi']" :isi="$daftar" kosong="Belum ada riwayat pencocokan saldo.">

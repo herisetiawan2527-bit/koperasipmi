@@ -1,6 +1,6 @@
 @extends('layout')
 @section('isi')
-<x-judul h="Ganti password" p="Setelah diganti, perangkat lain yang memakai akun ini otomatis keluar."/>
+<x-judul h="Ganti password" p="Perangkat lain yang memakai akun ini akan keluar."/>
 <form method="post" action="/sandi" class="kotak isian max-w-[460px]">@csrf
     @if ($errors->any())<div class="galat" role="alert">{{ $errors->first() }}</div>@endif
     <label for="lama">Password sekarang<input id="lama" type="password" name="lama" autocomplete="current-password" required></label>

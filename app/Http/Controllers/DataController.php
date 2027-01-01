@@ -119,13 +119,13 @@ class DataController extends Controller
 
     public function formContoh()
     {
-        return $this->jendela(['judul' => 'Isi data contoh', 'teks' => 'Aplikasi diisi 12 anggota rekaan dengan simpanan, pinjaman, talangan, kas, dan pengajuan selama satu tahun. Data ini bisa dihapus sekaligus dari dasbor.', 'tombol' => 'Isi data contoh']);
+        return $this->jendela(['judul' => 'Isi data contoh', 'teks' => 'Mengisi satu tahun buku dengan 22 anggota rekaan. Bisa dihapus sekaligus dari dasbor.', 'tombol' => 'Isi data contoh']);
     }
 
     public function contoh(ContohService $s, Buku $buku)
     {
         $buku->transaksi(function () use ($s, $buku) {
-            $s->transaksi($s->anggota());
+            $s->isi();
             $buku->catat('pengaturan', 'Mengisi data contoh.', 'Data contoh');
         });
 

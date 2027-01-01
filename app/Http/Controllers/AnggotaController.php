@@ -85,9 +85,9 @@ class AnggotaController extends Controller
     }
 
     /** Nomor anggota berurutan per tahun, misalnya KOP-2026-0001. */
-    public static function nomorBaru(): string
+    public static function nomorBaru(?int $tahun = null): string
     {
-        $tahun = now()->year;
+        $tahun ??= now()->year;
         do {
             DB::table('nomor_dokumen')->insertOrIgnore(['kunci' => "anggota-$tahun", 'terakhir' => 0]);
             DB::table('nomor_dokumen')->where('kunci', "anggota-$tahun")->increment('terakhir');
@@ -99,12 +99,12 @@ class AnggotaController extends Controller
 
     public function formTambah()
     {
-        return $this->jendela(['judul' => 'Tambah anggota baru', 'teks' => 'Nomor anggota dibuat otomatis berurutan saat data disimpan.', 'tombol' => 'Simpan anggota', 'isian' => $this->isian(null)]);
+        return $this->jendela(['judul' => 'Tambah anggota baru', 'teks' => 'Nomor anggota keluar setelah disimpan.', 'tombol' => 'Simpan anggota', 'isian' => $this->isian(null)]);
     }
 
     public function formDaftar()
     {
-        return $this->jendela(['judul' => 'Pendaftaran calon anggota', 'teks' => 'Nomor anggota dibuat otomatis berurutan saat data disimpan.', 'tombol' => 'Daftarkan calon', 'isian' => $this->isian(null, 'Calon')]);
+        return $this->jendela(['judul' => 'Pendaftaran calon anggota', 'teks' => 'Nomor anggota keluar setelah disimpan.', 'tombol' => 'Daftarkan calon', 'isian' => $this->isian(null, 'Calon')]);
     }
 
     public function tambah(Request $r, Buku $buku)
@@ -154,7 +154,7 @@ class AnggotaController extends Controller
             $buku->catat('anggota', "Mengubah data {$anggota->nama}.", $anggota->nomor);
         });
 
-        return $this->selesai("Data {$anggota->nama} diperbarui dan dicatat di log aktivitas.");
+        return $this->selesai("Data {$anggota->nama} diperbarui.");
     }
 
     // --- Pendaftaran --------------------------------------------------------------------
@@ -166,7 +166,7 @@ class AnggotaController extends Controller
 
     public function formSetujui(Anggota $anggota)
     {
-        return $this->jendela(['judul' => 'Setujui pendaftaran', 'teks' => "Status {$anggota->nama} ({$anggota->nomor}) akan berubah dari Calon menjadi Aktif dan dicatat di log aktivitas.", 'tombol' => 'Ya, setujui dan aktifkan', 'tolak' => 'Tolak']);
+        return $this->jendela(['judul' => 'Setujui pendaftaran', 'teks' => "Status {$anggota->nama} ({$anggota->nomor}) akan berubah dari Calon menjadi Aktif.", 'tombol' => 'Ya, setujui dan aktifkan', 'tolak' => 'Tolak']);
     }
 
     public function setujui(Request $r, Anggota $anggota, Buku $buku)
@@ -223,6 +223,6 @@ class AnggotaController extends Controller
         Ditolak::bila(! $hasil, 'Hasil pemeriksaan sudah kedaluwarsa. Unggah file sekali lagi.');
         $n = $impor->simpan($hasil);
 
-        return $this->selesai("$n anggota berhasil diimpor dan dicatat di log aktivitas.", url('keanggotaan/data'));
+        return $this->selesai("$n anggota berhasil diimpor.", url('keanggotaan/data'));
     }
 }

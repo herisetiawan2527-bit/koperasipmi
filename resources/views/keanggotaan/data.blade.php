@@ -1,6 +1,6 @@
 @extends('layout')
 @section('isi')
-<x-judul h="Data anggota" p="Saldo setiap orang dihitung otomatis dari riwayat transaksinya.">
+<x-judul h="Data anggota">
     @can('keanggotaan_data.tambah')<a class="btn garis" href="/keanggotaan/data/impor"><x-ikon n="unduh"/>Impor anggota</a><button type="button" class="btn" data-jendela="/keanggotaan/data/tambah"><x-ikon n="tambah"/>Tambah anggota</button>@endcan
 </x-judul>
 <div class="kotak">

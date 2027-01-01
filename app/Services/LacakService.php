@@ -15,7 +15,7 @@ class LacakService
                 FROM transaksi_simpanan t JOIN anggota a ON a.id = t.anggota_id JOIN jenis_simpanan s ON s.id = t.jenis_simpanan_id LEFT JOIN jurnal j ON j.id = t.jurnal_id WHERE t.sumber <> 'pencairan'",
             'pencairan' => "SELECT p.tanggal, 'pencairan', p.nomor, CONCAT((SELECT COUNT(*) FROM pencairan_item i WHERE i.pencairan_id = p.id), ' anggota'), CONCAT('Pencairan ', s.nama), p.total, p.status, p.jurnal_id, p.id FROM pencairan p JOIN jenis_simpanan s ON s.id = p.jenis_simpanan_id",
             'pinjaman' => "SELECT COALESCE(p.tanggal_cair, p.tanggal_ajukan), 'pinjaman', p.nomor, a.nama, CONCAT('Pinjaman ', p.tenor, ' bulan', IF(p.keperluan IS NULL OR p.keperluan = '', '', CONCAT(', ', p.keperluan))), p.pokok, p.status, p.jurnal_cair_id, p.id FROM pinjaman p JOIN anggota a ON a.id = p.anggota_id",
-            'angsuran' => "SELECT b.tanggal, 'angsuran', p.nomor, a.nama, CONCAT(IF(b.ke IS NULL, IF(b.jenis = 'angsuran', 'Angsuran', CONCAT('Pelunasan ', b.jenis)), CONCAT('Angsuran ke-', b.ke)), IF(b.keterangan IS NULL, '', CONCAT(', ', b.keterangan))), b.pokok + b.jasa,
+            'angsuran' => "SELECT b.tanggal, 'angsuran', p.nomor, a.nama, CONCAT(IF(b.ke = 0, CASE b.jenis WHEN 'pelunasan' THEN 'Pelunasan dipercepat' WHEN 'topup' THEN 'Pelunasan lewat top up' ELSE 'Pelunasan saat keluar' END, CONCAT('Angsuran ke-', b.ke)), IF(b.keterangan = '', '', CONCAT(', ', b.keterangan))), b.pokok + b.jasa,
                 CASE WHEN b.membalik_id IS NOT NULL THEN 'Pembatalan' WHEN EXISTS (SELECT 1 FROM pembayaran_pinjaman c WHERE c.membalik_id = b.id) THEN 'Dibatalkan' ELSE 'Selesai' END, b.jurnal_id, b.id FROM pembayaran_pinjaman b JOIN pinjaman p ON p.id = b.pinjaman_id JOIN anggota a ON a.id = b.anggota_id",
             'talangan' => "SELECT COALESCE(t.tanggal_cair, t.tanggal_ajukan), 'talangan', t.nomor, a.nama, CONCAT('Talangan, ', t.keperluan), t.nominal, t.status, t.jurnal_cair_id, t.id FROM talangan t JOIN anggota a ON a.id = t.anggota_id
                 UNION ALL SELECT b.tanggal, 'talangan', t.nomor, a.nama, 'Pembayaran talangan', b.pokok + b.jasa, CASE WHEN b.membalik_id IS NOT NULL THEN 'Pembatalan' WHEN EXISTS (SELECT 1 FROM pembayaran_talangan c WHERE c.membalik_id = b.id) THEN 'Dibatalkan' ELSE 'Selesai' END, b.jurnal_id, b.id
@@ -33,7 +33,7 @@ class LacakService
         // Kolom pertama diberi nama agar modul mana pun bisa berdiri sendiri.
         $gabung = "SELECT NULL AS tanggal, '' AS modul, '' AS referensi, '' AS pihak, '' AS keterangan, 0 AS nominal, '' AS status, NULL AS jurnal_id, 0 AS id FROM DUAL WHERE 1 = 0 UNION ALL ".implode(' UNION ALL ', isset($s[$modul]) ? [$s[$modul]] : $s);
         $q = DB::table(DB::raw("($gabung) x"))
-            ->when(preg_match('/^\d{4}-\d{2}$/', $bulan), fn ($q) => $q->whereBetween('tanggal', ["$bulan-01", date('Y-m-t', strtotime("$bulan-01"))]))
+            ->when(preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $bulan), fn ($q) => $q->whereBetween('tanggal', ["$bulan-01", date('Y-m-t', strtotime("$bulan-01"))]))
             ->when($cari !== '', fn ($q) => $q->where(fn ($q) => $q->where('pihak', 'like', "%$cari%")->orWhere('referensi', 'like', "%$cari%")->orWhere('keterangan', 'like', "%$cari%")));
 
         return [(clone $q)->count(), $q->orderByDesc('tanggal')->orderByDesc('id')->limit(300)->get()->all()];

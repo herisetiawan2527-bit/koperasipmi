@@ -1,7 +1,7 @@
 @extends('layout')
 @section('isi')
 @php($menunggak = $baris->filter(fn ($b) => $b['tunggak']))
-<x-judul :h="'Daftar tunggakan '.($j?->nama ?? '')" :p="$j ? 'Mengikuti aturan aktif: '.$j->nama.' bulanan '.rp($j->nominal).', akun '.$j->akun_kode.', mulai '.tgl($j->berlaku_mulai).'.' : 'Belum ada simpanan ekuitas yang diatur sebagai setoran bulanan. Atur di menu Pengaturan, Aturan koperasi.'">
+<x-judul :h="'Daftar tunggakan '.($j?->nama ?? '')" :p="$j ? rp($j->nominal).' per bulan, akun '.$j->akun_kode.', berlaku mulai '.tgl($j->berlaku_mulai).'.' : 'Belum ada simpanan ekuitas yang diatur sebagai setoran bulanan. Atur di menu Pengaturan, Aturan koperasi.'">
     @can('simpanan.cetak')@if ($j)<a class="btn" href="/cetak/tunggakan-simpanan?jenis={{ $j->id }}&sampai={{ $sampai }}"><x-ikon n="cetak"/>Cetak / PDF</a>@endif @endcan
 </x-judul>
 @if ($j)

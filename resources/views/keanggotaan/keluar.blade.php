@@ -1,17 +1,17 @@
 @extends('layout')
 @section('isi')
 @php($u = auth()->user())
-<x-judul h="Anggota keluar" p="Tiga tahap terpisah: pengajuan, persetujuan Ketua, lalu pembayaran beserta jurnalnya."/>
+<x-judul h="Anggota keluar"/>
 <x-tab :kini="$tab" :isi="['antrean' => 'Pengajuan dan antrean', 'penabung' => 'Aktif ke Penabung', 'arsip' => 'Arsip']"/>
 @if ($tab === 'penabung')
     @if ($penabung)<x-borang :isi="$penabung"/>@else<p class="kabar">Peran {{ $u->peran->nama }} tidak punya izin mengubah jenis anggota.</p>@endif
 @else
     @if ($tab === 'antrean')
     <x-kpi :isi="$kpi"/>
-    @if ($formulir)<x-borang :isi="$formulir"/>@else<p class="kabar">Peran {{ $u->peran->nama }} tidak punya izin membuat pengajuan baru. Anda tetap bisa memantau antrean di bawah.</p>@endif
+    @if ($formulir)<x-borang :isi="$formulir"/>@else<p class="kabar">Peran {{ $u->peran->nama }} tidak punya izin membuat pengajuan baru.</p>@endif
     @endif
     <div class="kotak jarak">
-        <div class="kepala"><div><h2>{{ $tab === 'arsip' ? 'Arsip anggota keluar' : 'Daftar pengajuan dan penyelesaian' }}</h2><p>Jurnal dan perubahan status anggota baru dibuat saat pembayaran selesai.</p></div></div>
+        <div class="kepala"><div><h2>{{ $tab === 'arsip' ? 'Arsip anggota keluar' : 'Daftar pengajuan dan penyelesaian' }}</h2><p>Status anggota baru berubah setelah dibayar.</p></div></div>
         <form class="saring" method="get"><input type="hidden" name="tab" value="{{ $tab }}"><label class="lebar">Cari<input type="search" name="cari" value="{{ $cari }}" placeholder="Cari nama atau nomor"></label>
             @if ($tab === 'antrean')<label>Status<select name="status" data-kirim>@foreach (['semua' => 'Semua status', 'menunggu' => 'Menunggu Ketua', 'siap' => 'Siap bayar', 'kurang' => 'Kurang bayar', 'selesai' => 'Selesai', 'ditolak' => 'Ditolak atau dibatalkan'] as $k => $l)<option value="{{ $k }}" @selected($k === $status)>{{ $l }}</option>@endforeach</select></label>@endif</form>
         <x-tabel :kolom="['Pengajuan', 'Anggota', '>Total hak', '>Kewajiban', '>Hak bersih', 'Status', '>Aksi']" :isi="$daftar" kosong="Belum ada pengajuan anggota keluar sesuai filter.">

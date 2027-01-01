@@ -107,7 +107,7 @@ Route::middleware('auth')->group(function () use ($jendela) {
         // Talangan
         Route::get('pinjaman/talangan', [TalanganController::class, 'index'])->middleware('izin:pinjaman.lihat');
         Route::post('pinjaman/talangan', [TalanganController::class, 'ajukan'])->middleware('izin:pinjaman.tambah|pinjaman_pengajuan.tambah');
-        $jendela('pinjaman/talangan/{talangan}/verifikasi', TalanganController::class, 'verifikasi', 'pinjaman.tambah|pinjaman.ubah|pinjaman.setujui');
+        $jendela('pinjaman/talangan/{talangan}/verifikasi', TalanganController::class, 'verifikasi', 'pinjaman.setujui|pinjaman_pengajuan.setujui');
         $jendela('pinjaman/talangan/{talangan}/putuskan', TalanganController::class, 'putuskan', 'pinjaman.setujui|pinjaman_pengajuan.setujui');
         $jendela('pinjaman/talangan/{talangan}/cairkan', TalanganController::class, 'cairkan', 'pinjaman.tambah|pinjaman.ubah|pinjaman.setujui', 'pratinjau');
         $jendela('pinjaman/talangan/{talangan}/bayar', TalanganController::class, 'bayar', 'pinjaman.tambah|pinjaman.ubah', 'pratinjau');

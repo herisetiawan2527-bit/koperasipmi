@@ -8,11 +8,11 @@ use App\Support\Ditolak;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
-/** Mengosongkan transaksi setelah masa percobaan. Pengguna, peran, daftar akun, pengurus, kop, dan log aktivitas tetap ada. */
+/** Mengosongkan transaksi setelah masa percobaan. Pengguna, peran, daftar akun, nominal tabungan per anggota, pengurus, kop, dan log aktivitas tetap ada. */
 class ResetService
 {
     private const TABEL = [
-        'jadwal_angsuran', 'pembayaran_pinjaman', 'topup', 'pembayaran_talangan', 'talangan', 'pinjaman', 'pencairan_item', 'pencairan', 'transaksi_simpanan', 'nominal_anggota', 'transaksi_kas', 'rekonsiliasi',
+        'jadwal_angsuran', 'pembayaran_pinjaman', 'topup', 'pembayaran_talangan', 'talangan', 'pinjaman', 'pencairan_item', 'pencairan', 'transaksi_simpanan', 'transaksi_kas', 'rekonsiliasi',
         'periode_tutup', 'shu_rincian', 'shu_tahunan', 'catatan_laporan', 'anggota_keluar', 'saldo_awal', 'jurnal_baris', 'jurnal',
     ];
 

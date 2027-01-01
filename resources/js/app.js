@@ -1,4 +1,4 @@
-import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/archivo/wdth.css';
 import Alpine from 'alpinejs';
 
 const token = () => document.querySelector('meta[name=csrf-token]').content;
@@ -288,22 +288,22 @@ async function gambarGrafik() {
     if (!kanvas.length) return;
     const { default: Chart } = await import('chart.js/auto');
     await document.fonts.ready;
-    Chart.defaults.font = { family: 'Plus Jakarta Sans Variable, sans-serif', size: 13, weight: 600 };
-    Chart.defaults.color = '#6b6461';
-    const legenda = { position: 'bottom', labels: { boxWidth: 12, boxHeight: 12 } };
+    Chart.defaults.font = { family: 'Archivo Variable, sans-serif', size: 13, weight: 500 };
+    Chart.defaults.color = '#62605e';
+    const legenda = { position: 'top', align: 'start', labels: { boxWidth: 12, boxHeight: 12 } };
     const tooltip = { callbacks: { label: (c) => ` ${c.dataset.label || c.label}: Rp${ribuan(c.parsed.y ?? c.parsed)}` } };
     kanvas.forEach((k) => {
         const d = JSON.parse(k.dataset.grafik);
         if (d.seri) {
             new Chart(k, {
                 type: 'bar',
-                data: { labels: d.label, datasets: d.seri.map(([label, data], i) => ({ label, data, backgroundColor: ['#d3101f', '#2c2320'][i], borderRadius: 6 })) },
-                options: { maintainAspectRatio: false, animation: false, plugins: { legend: legenda, tooltip }, scales: { x: { grid: { display: false } }, y: { border: { display: false }, grid: { color: '#f1ebe9' }, ticks: { maxTicksLimit: 5, callback: (v) => `${ribuan(v / 1e6)} jt` } } } },
+                data: { labels: d.label, datasets: d.seri.map(([label, data], i) => ({ label, data, backgroundColor: ['#c8102e', '#191919'][i] })) },
+                options: { maintainAspectRatio: false, animation: false, plugins: { legend: legenda, tooltip }, scales: { x: { grid: { display: false } }, y: { border: { display: false }, grid: { color: '#dcdbd8' }, ticks: { maxTicksLimit: 5, callback: (v) => `${ribuan(v / 1e6)} jt` } } } },
             });
         } else {
             new Chart(k, {
                 type: 'doughnut',
-                data: { labels: d.label, datasets: [{ data: d.nilai, backgroundColor: ['#d3101f', '#4d0509', '#ff8a8f', '#c9bdb8', '#8a5a00', '#0f7a4d'], borderWidth: 3 }] },
+                data: { labels: d.label, datasets: [{ data: d.nilai, backgroundColor: ['#c8102e', '#191919', '#e58a98', '#b9b7b3', '#855300', '#12704a'], borderWidth: 3 }] },
                 options: { maintainAspectRatio: false, animation: false, cutout: '66%', plugins: { legend: legenda, tooltip } },
             });
         }

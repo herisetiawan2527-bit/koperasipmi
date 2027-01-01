@@ -1,7 +1,7 @@
 @extends('layout')
 @section('isi')
 @php($u = auth()->user())
-<x-judul h="Daftar akun dan jurnal dua sisi" p="Setiap transaksi otomatis membuat jurnal debit dan kredit yang seimbang. Saldo akun dihitung langsung dari seluruh riwayat jurnal.">
+<x-judul h="Daftar akun">
     @can('laporan.cetak')<a class="btn garis" href="/cetak/neraca-saldo?mode=tahun&amp;tahun={{ date('Y') }}"><x-ikon n="cetak"/>Neraca saldo</a>@endcan
     @can('pengaturan_akun.tambah')<button type="button" class="btn" data-jendela="/pengaturan/akun/tambah"><x-ikon n="tambah"/>Tambah akun</button>@endcan
 </x-judul>

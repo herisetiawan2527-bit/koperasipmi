@@ -3,14 +3,14 @@
 @php($u = auth()->user())
 @php($kunci = $pilih->id === 'super_admin')
 @php($boleh = $u->superAdmin() && ! $kunci)
-<x-judul h="Peran dan izin" p="Izin ini berlaku di tampilan dan juga diperiksa ulang di server. Yang mengajukan tetap tidak bisa menyetujui pengajuannya sendiri, apa pun izinnya.">
+<x-judul h="Peran dan izin" p="Siapa pun tidak bisa menyetujui pengajuannya sendiri, kecuali Super Admin.">
     @if ($u->superAdmin())<a class="btn" href="/pengaturan/peran?baru=1"><x-ikon n="tambah"/>Peran baru</a>@endif
 </x-judul>
 <div class="kisi grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)]">
-    <nav class="kotak daftar-peran" aria-label="Daftar peran"><h2>Daftar peran</h2>@foreach ($semua as $p)<a href="/pengaturan/peran/{{ $p->id }}" @if (! $baru && $p->id === $pilih->id) aria-current="page" @endif><b>{{ $p->nama }}</b><x-cap :s="$p->bawaan ? 'Bawaan' : 'Kustom'"/><small>{{ $p->deskripsi }}</small></a>@endforeach</nav>
+    <nav class="kotak daftar-peran" aria-label="Daftar peran"><h2>Daftar peran</h2>@foreach ($semua as $p)<a href="/pengaturan/peran/{{ $p->id }}" @if (! $baru && $p->id === $pilih->id) aria-current="page" @endif><b>{{ $p->nama }}</b><x-cap :s="$p->bawaan ? 'Bawaan' : 'Buatan sendiri'"/><small>{{ $p->deskripsi }}</small></a>@endforeach</nav>
     <form method="post" action="/pengaturan/peran{{ $baru ? '' : '/'.$pilih->id }}" class="kotak borang" x-data="formulir" @submit.prevent="simpan($event)">@csrf
         <div class="kepala !mb-0"><h2>{{ $baru ? 'Buat peran baru' : 'Pengaturan izin: '.$pilih->nama }}</h2>@if (! $baru && ! $pilih->bawaan && $u->superAdmin())<button type="button" class="btn garis mini" data-jendela="/pengaturan/peran/{{ $pilih->id }}/hapus">Hapus peran</button>@endif</div>
-        @if ($kunci)<p class="kabar">Peran Super Admin selalu memiliki hak penuh pada seluruh menu agar sistem tetap dapat dikelola.</p>@endif
+        @if ($kunci)<p class="kabar">Peran Super Admin selalu punya semua izin.</p>@endif
         <fieldset class="grid gap-4" @disabled(! $boleh)>
             <div class="isian dua">
                 @if ($baru)<x-isian :f="App\Support\Isian::teks('kode', 'Kode peran', contoh: 'Contoh: sekretaris')"/>@endif

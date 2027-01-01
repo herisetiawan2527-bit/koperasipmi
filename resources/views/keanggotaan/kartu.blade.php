@@ -2,7 +2,7 @@
 @section('isi')
 @php($penabung = $a->jenis === 'Penabung')
 @php($piutang = $pinjaman->where('status', 'Berjalan')->sum('sisa_pokok') + $talangan->where('status', 'Berjalan')->sum(fn ($t) => $t->nominal - $t->pokok_dibayar))
-<x-judul h="Kartu dan riwayat anggota" :p="$a->nomor.', '.$a->nama.' ('.$a->jenis.')'">
+<x-judul :h="$a->nama" :p="$a->nomor.', '.$a->jenis">
     @can('keanggotaan_data.cetak')<a class="btn" href="/cetak/kartu-anggota?anggota_id={{ $a->id }}"><x-ikon n="cetak"/>Cetak / PDF</a>@endcan
     @unless (auth()->user()->hanyaSendiri())<a class="btn garis" href="/keanggotaan/data">Kembali</a>@endunless
 </x-judul>

@@ -6,12 +6,15 @@ use App\Models\Akun;
 use App\Models\Anggota;
 use App\Models\AnggotaKeluar;
 use App\Models\JenisSimpanan;
+use App\Models\Pencairan;
 use App\Models\RiwayatJenis;
 use App\Models\ShuRincian;
 use App\Models\ShuTahunan;
+use App\Models\TransaksiKas;
 use App\Support\Ditolak;
 use App\Support\Hitung;
 use App\Support\KodeAkun;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class ShuService
@@ -154,6 +157,10 @@ class ShuService
             Ditolak::bila($s->status !== 'Diperiksa' && ! $langsung, $s->status === 'Draf' ? 'SHU harus diperiksa Pengawas dulu.' : "SHU $tahun sudah {$s->status}.");
             $tanggal = $this->buku->tanggal($tanggal, "$tahun-12-31", 'akhir tahun buku');
             Ditolak::bila(AnggotaKeluar::whereIn('status', AnggotaKeluar::TERBUKA)->whereYear('tanggal_keluar', $tahun)->exists(), "Masih ada anggota keluar tahun $tahun yang belum selesai.");
+            // Sesudah disahkan, transaksi bertanggal tahun itu ditolak. Jadi semua pengajuannya harus tuntas dulu.
+            foreach ([TransaksiKas::class => 'transaksi kas', Pencairan::class => 'pencairan tabungan'] as $model => $nama) {
+                Ditolak::bila($model::where('status', 'Diajukan')->whereYear('tanggal', $tahun)->exists(), "Masih ada $nama tahun $tahun yang menunggu keputusan. Setujui atau tolak lebih dulu.");
+            }
             $this->pastikanSesuai($s);
             $h = $s->hasil;
             $selisih = $h['pembulatan'];
@@ -204,6 +211,21 @@ class ShuService
 
             return $total;
         });
+    }
+
+    /** SHU tahun lalu yang sudah disahkan tetapi belum diterima anggota. Dibayar dari menu Pembayaran SHU, juga sesudah ia keluar. */
+    public function belumDibayar(int $anggotaId): Collection
+    {
+        return ShuRincian::where('anggota_id', $anggotaId)->where('nominal', '>', 0)->whereNull('tanggal_bayar')
+            ->whereIn('tahun', ShuTahunan::whereIn('status', ['Disahkan', 'Dibayar'])->select('tahun'))->orderBy('tahun')->pluck('nominal', 'tahun');
+    }
+
+    /** Tahun buku yang sedang dikerjakan: tahun lalu selama SHU-nya belum disahkan, selain itu tahun berjalan. */
+    public function tahunKerja(): int
+    {
+        $lalu = now()->year - 1;
+
+        return ! $this->sudahSah($lalu) && DB::table('jurnal')->whereBetween('tanggal', ["$lalu-01-01", "$lalu-12-31"])->exists() ? $lalu : $lalu + 1;
     }
 
     public function sudahSah(int $tahun): bool

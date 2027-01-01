@@ -1,6 +1,6 @@
 @extends('layout')
 @section('isi')
-<x-judul h="Perhitungan SHU tahunan" p="Dihitung langsung dari jurnal pendapatan dan beban, pembayaran jasa, serta simpanan pokok dan wajib per 31 Desember. Hanya anggota Aktif yang memperoleh SHU.">
+<x-judul h="Perhitungan SHU tahunan" p="Hanya anggota Aktif yang mendapat SHU.">
     <form method="get" class="saring m-0"><label>Tahun<input type="number" name="tahun" min="2000" max="{{ date('Y') }}" value="{{ $tahun }}" data-kirim></label></form>
 </x-judul>
 @if ($shu)<p class="kabar">Status SHU tahun {{ $tahun }} saat ini {{ $shu->status }}. {{ $terkunci ? 'Angka sudah disahkan dan terkunci.' : 'Draf bisa diperbarui sebelum disahkan Ketua.' }}</p>@endif

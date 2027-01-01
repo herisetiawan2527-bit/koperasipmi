@@ -1,6 +1,6 @@
 @extends('layout')
 @section('isi')
-<x-judul h="Pemeriksaan dan pengesahan SHU" p="Draf diperiksa Pengawas, lalu disahkan Ketua setelah RAT. Setelah itu angka dikunci dan dijurnal ke utang SHU, jasa pengurus, souvenir, cadangan, dan selisih pembulatan."/>
+<x-judul h="Pemeriksaan dan pengesahan SHU" p="Diperiksa Pengawas, lalu disahkan Ketua setelah RAT."/>
 @if (! $s)
 <p class="awas">Belum ada draf SHU yang tersimpan. Hitung dan simpan draf lewat menu <a href="/shu/perhitungan">Perhitungan</a>.</p>
 @else

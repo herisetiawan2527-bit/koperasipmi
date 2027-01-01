@@ -19,9 +19,9 @@ class TalanganService
         return Hitung::talangan($t->nominal, $t->jasa_persen, $t->jatuh_tempo, $tanggal, $t->pokok_dibayar, $t->jasa_dibayar);
     }
 
-    public function ajukan(int $anggotaId, int $nominal, ?string $tanggal, ?string $akun, ?string $keperluan, string $metode = 'sekaligus_potong_gaji', ?int $potongan = null, ?string $catatan = null): Talangan
+    public function ajukan(int $anggotaId, int $nominal, ?string $tanggal, ?string $akun, ?string $keperluan, string $metode = 'sekaligus_potong_gaji', ?int $potongan = null, ?string $catatan = null, array $ketentuan = []): Talangan
     {
-        return $this->buku->transaksi(function () use ($anggotaId, $nominal, $tanggal, $akun, $keperluan, $metode, $potongan, $catatan) {
+        return $this->buku->transaksi(function () use ($anggotaId, $nominal, $tanggal, $akun, $keperluan, $metode, $potongan, $catatan, $ketentuan) {
             $a = $this->buku->anggotaAktif($anggotaId);
             $maks = $this->aturan->get('talangan_maks');
             Ditolak::bila($nominal < 10_000 || $nominal > $maks, 'Talangan harus antara '.rp(10_000).' dan '.rp($maks).'.');
@@ -32,7 +32,7 @@ class TalanganService
             $t = Talangan::create([
                 'nomor' => $this->buku->nomor('TLG', $tanggal), 'anggota_id' => $a->id, 'nominal' => $nominal, 'jasa_persen' => $this->aturan->get('jasa_talangan'),
                 'hari' => $this->aturan->get('talangan_hari'), 'keperluan' => mb_substr($this->buku->alasan($keperluan), 0, 200), 'tanggal_ajukan' => $tanggal, 'metode' => $metode, 'rencana_potongan' => $metode === 'bertahap' ? ($potongan ?: null) : null, 'catatan' => mb_substr((string) $catatan, 0, 300),
-                'akun_kode' => $this->buku->akunKas($akun), 'dibuat_oleh' => $this->buku->pelaku()->id,
+                'akun_kode' => $this->buku->akunKas($akun), 'dibuat_oleh' => $this->buku->pelaku()->id, ...$ketentuan,
             ]);
             $this->buku->catat('talangan', "Mengajukan talangan {$t->nomor} {$a->nama} ".rp($nominal).'.');
 

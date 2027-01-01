@@ -3,7 +3,7 @@
 @php($u = auth()->user())
 @php($putus = $u->boleh('pinjaman.setujui') || $u->boleh('pinjaman_pengajuan.setujui'))
 @php($cair = $u->boleh('pinjaman.tambah') || $u->boleh('pinjaman.ubah') || $u->boleh('pinjaman.setujui'))
-<x-judul h="Persetujuan dan pencairan pinjaman" p="Yang menginput tidak boleh menyetujui pengajuannya sendiri. Rincian pelunasan top up selalu tampil sebelum Ketua menyetujui."/>
+<x-judul h="Persetujuan dan pencairan pinjaman" p="Pengajuan yang Anda buat sendiri harus disetujui orang lain."/>
 <div class="kotak"><h2>Antrean menunggu tindakan ({{ $antrean->count() + $topup->count() }})</h2>
     @if ($antrean->isEmpty() && $topup->isEmpty())<p class="kosong">Tidak ada pengajuan pinjaman yang menunggu persetujuan atau pencairan.</p>@endif
     <div class="pustaka">

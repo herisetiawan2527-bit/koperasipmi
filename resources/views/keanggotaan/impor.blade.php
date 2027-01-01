@@ -1,7 +1,7 @@
 @extends('layout')
 @section('isi')
 @php($n = collect($hasil)->countBy('hasil'))
-<x-judul h="Impor data anggota" p="Masukkan sekaligus daftar anggota lama dari Excel atau CSV. Untuk saldo simpanan dan pinjaman berjalan, pakai menu Impor saldo awal."><a class="btn garis" href="/keanggotaan/data">Kembali</a></x-judul>
+<x-judul h="Impor data anggota"><a class="btn garis" href="/keanggotaan/data">Kembali</a></x-judul>
 @if ($errors->any())<div class="galat mb-4">{{ $errors->first() }}</div>@endif
 <form method="post" enctype="multipart/form-data" class="kotak borang">
     @csrf

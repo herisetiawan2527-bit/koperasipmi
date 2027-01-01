@@ -57,7 +57,7 @@ class SimpananController extends Controller
         $cari = trim((string) $r->input('cari'));
         $q = TransaksiSimpanan::query()->when($cari !== '', fn ($q) => $q->where(fn ($q) => $q->where('keterangan', 'like', "%$cari%")->orWhereHas('anggota', fn ($q) => $q->where('nama', 'like', "%$cari%")->orWhere('nomor', 'like', "%$cari%"))))
             ->when($r->integer('jenis'), fn ($q, $j) => $q->where('jenis_simpanan_id', $j))
-            ->when(preg_match('/^\d{4}-\d{2}$/', (string) $r->input('bulan')), fn ($q) => $q->where('tanggal', 'like', $r->input('bulan').'-%'));
+            ->when(preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', (string) $r->input('bulan')), fn ($q) => $q->where('tanggal', 'like', $r->input('bulan').'-%'));
         match ($r->input('status')) {
             'masuk' => $q->where('arah', 'masuk')->whereNull('membalik_id')->whereDoesntHave('pembalik'),
             'keluar' => $q->where('arah', 'keluar')->whereNull('membalik_id')->whereDoesntHave('pembalik'),

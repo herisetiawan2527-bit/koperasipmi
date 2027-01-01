@@ -1,13 +1,13 @@
 @extends('layout')
 @section('isi')
 @if (! $a)
-<x-judul :h="'Selamat datang, '.auth()->user()->name" p="Portal anggota."/>
-<p class="awas">Akun Anda belum ditautkan ke nomor anggota koperasi. Hubungi Super Admin atau pengurus untuk menautkan akun.</p>
+<x-judul :h="auth()->user()->name"/>
+<p class="awas">Akun Anda belum ditautkan ke nomor anggota koperasi. Hubungi pengurus koperasi.</p>
 @else
 @php($penabung = $a->jenis === 'Penabung')
 @php($tabungan = $jenis->where('kategori', 'kewajiban'))
 @php($simpanan = $jenis->where('kategori', 'ekuitas'))
-<x-judul :h="'Selamat datang, '.strtok($a->nama, ' ')" p="Portal anggota. Anda hanya dapat melihat data keanggotaan milik sendiri.">
+<x-judul :h="$a->nama" :p="'Nomor anggota '.$a->nomor">
     <a class="btn garis" href="/cetak/kartu-anggota?anggota_id={{ $a->id }}"><x-ikon n="cetak"/>Cetak kartu anggota</a>
     @unless ($penabung)<a class="btn garis" href="/pinjaman/simulasi"><x-ikon n="hitung"/>Simulasi pinjaman</a><a class="btn" href="/pinjaman/pengajuan">Ajukan pinjaman</a>@endunless
 </x-judul>

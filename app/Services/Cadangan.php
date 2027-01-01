@@ -15,7 +15,7 @@ class Cadangan
 
     /** Tabel yang tampil di ringkasan, berkas Excel, dan JSON. Kata sandi pengguna tidak ikut di dua yang terakhir. */
     public const ISI = [
-        'anggota' => 'Anggota', 'akun' => 'Daftar akun', 'jenis_simpanan' => 'Jenis simpanan dan tabungan', 'jurnal' => 'Jurnal', 'jurnal_baris' => 'Rincian jurnal', 'transaksi_simpanan' => 'Transaksi simpanan', 'pencairan' => 'Pencairan tabungan', 'pencairan_item' => 'Rincian pencairan',
+        'anggota' => 'Anggota', 'akun' => 'Daftar akun', 'jenis_simpanan' => 'Jenis simpanan dan tabungan', 'jurnal' => 'Jurnal', 'jurnal_baris' => 'Rincian jurnal', 'nominal_anggota' => 'Nominal tabungan per anggota', 'transaksi_simpanan' => 'Transaksi simpanan', 'pencairan' => 'Pencairan tabungan', 'pencairan_item' => 'Rincian pencairan',
         'pinjaman' => 'Pinjaman angsuran', 'jadwal_angsuran' => 'Jadwal angsuran', 'pembayaran_pinjaman' => 'Pembayaran pinjaman', 'topup' => 'Top up', 'talangan' => 'Talangan', 'pembayaran_talangan' => 'Pembayaran talangan', 'transaksi_kas' => 'Kas dan bank', 'rekonsiliasi' => 'Rekonsiliasi',
         'periode_tutup' => 'Tutup buku', 'shu_pengaturan' => 'Pengaturan SHU', 'shu_tahunan' => 'SHU tahunan', 'shu_rincian' => 'Rincian SHU', 'anggota_keluar' => 'Anggota keluar', 'riwayat_jenis' => 'Riwayat perubahan jenis', 'catatan_laporan' => 'Catatan laporan', 'saldo_awal' => 'Impor saldo awal',
         'unit_kerja' => 'Unit kerja', 'pengurus' => 'Pengurus', 'pengaturan' => 'Pengaturan', 'peran' => 'Peran', 'users' => 'Pengguna', 'log_audit' => 'Log aktivitas',

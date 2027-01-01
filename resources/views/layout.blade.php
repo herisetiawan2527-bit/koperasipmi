@@ -11,14 +11,10 @@
     <div class="badan">
         <div class="atas">
             <button type="button" class="tombol-menu" @click="laci = true" aria-label="Buka menu"><x-ikon n="menu"/></button>
-            <div class="jejak">
-                <small>Koperasi PMI Banyumas{{ $judulGrup ? " / $judulGrup / $judulAnak" : ' / Dasbor' }}</small>
-                <b>{{ $judulAnak ?? 'Dasbor' }}</b>
-            </div>
-            <div class="kini"><b>{{ tgl(hari_ini(), 'l, j F Y') }}</b><small>{{ $u->name }}, {{ $u->peran->nama }}</small></div>
+            <div class="jejak">{{ $judulGrup ? "$judulGrup / $judulAnak" : 'Dasbor' }}</div>
+            <div class="kini">{{ tgl(hari_ini(), 'l, j F Y') }}</div>
         </div>
         <main>@yield('isi')</main>
-        <footer class="alas"><span>Koperasi PMI Kabupaten Banyumas</span><span>Zona waktu Asia/Jakarta</span></footer>
     </div>
     <nav class="bawah" aria-label="Menu cepat">
         <a href="/" @if (request()->is('/')) aria-current="page" @endif><x-ikon n="rumah"/><span>Dasbor</span></a>

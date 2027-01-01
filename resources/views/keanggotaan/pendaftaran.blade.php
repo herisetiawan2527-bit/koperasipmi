@@ -1,6 +1,6 @@
 @extends('layout')
 @section('isi')
-<x-judul h="Pendaftaran calon anggota" p="Yang menginput tidak boleh menyetujui pendaftarannya sendiri, kecuali Super Admin.">@can('keanggotaan_pendaftaran.tambah')<button type="button" class="btn" data-jendela="/keanggotaan/pendaftaran/tambah"><x-ikon n="tambah"/>Daftar calon anggota</button>@endcan</x-judul>
+<x-judul h="Pendaftaran calon anggota">@can('keanggotaan_pendaftaran.tambah')<button type="button" class="btn" data-jendela="/keanggotaan/pendaftaran/tambah"><x-ikon n="tambah"/>Daftar calon anggota</button>@endcan</x-judul>
 <div class="kotak">
     <x-tabel :kolom="['No. anggota', 'Nama calon', 'Jenis', 'Unit kerja', 'Tanggal daftar', 'Status', '>Aksi']" :isi="$daftar" kosong="Tidak ada calon anggota yang sedang menunggu persetujuan.">
     @foreach ($daftar as $a)

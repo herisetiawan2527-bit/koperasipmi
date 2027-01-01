@@ -1,7 +1,7 @@
 @extends('layout')
 @section('isi')
 @php($u = auth()->user())
-<x-judul h="Setoran simpanan dan tabungan" p="Setoran massal otomatis membuat jurnal seimbang dan mencegah setoran ganda pada anggota, jenis, dan bulan yang sama."/>
+<x-judul h="Setoran simpanan dan tabungan"/>
 <x-tab :kini="$tab" :isi="[...($u->boleh('simpanan.tambah') ? ['massal' => 'Setoran massal'] : []), 'riwayat' => 'Riwayat dan pembatalan ('.$jumlah.')']"/>
 @foreach ($masalah as $m)<p class="awas mb-4">Selisih buku besar dan kartu anggota: {{ $m }}</p>@endforeach
 @if ($tab === 'massal')

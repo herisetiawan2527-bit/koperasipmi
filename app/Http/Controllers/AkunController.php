@@ -93,7 +93,7 @@ class AkunController extends Controller
 
     public function tutupBuku(Request $r)
     {
-        $bulan = preg_match('/^\d{4}-\d{2}$/', (string) $r->input('bulan')) ? $r->input('bulan') : now()->startOfMonth()->subMonth()->format('Y-m');
+        $bulan = preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', (string) $r->input('bulan')) ? $r->input('bulan') : now()->startOfMonth()->subMonth()->format('Y-m');
         $jumlah = fn () => DB::table('jurnal')->selectRaw("DATE_FORMAT(tanggal, '%Y-%m') as periode, COUNT(*) as n, SUM(total) as total")->groupByRaw("DATE_FORMAT(tanggal, '%Y-%m')");
 
         return view('pengaturan.tutup-buku', [

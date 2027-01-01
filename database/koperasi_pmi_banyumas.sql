@@ -1,4 +1,4 @@
--- Cadangan Koperasi PMI Banyumas 2026-12-31 16:59:18
+-- Cadangan Koperasi PMI Banyumas 2027-01-01 07:55:41
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
@@ -19,104 +19,104 @@ CREATE TABLE `akun` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `akun` (`kode`,`nama`,`kelompok`,`pos`,`saldo_normal`,`keterangan`,`bawaan`,`aktif`,`created_at`,`updated_at`) VALUES
-('1101','Kas','aset','kas','debit','Uang tunai yang dipegang bendahara',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1102','Bank','aset','kas','debit','Rekening bank utama koperasi',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1103','Deposito','aset','penempatan','debit','Deposito berjangka atas nama koperasi',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1104','Kas Kecil','aset','kas','debit','Uang tunai untuk pengeluaran harian bernilai kecil',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1105','Bank Rekening Kedua','aset','kas','debit','Rekening bank selain rekening utama',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1201','Piutang Pinjaman Anggota','aset','pinjaman_anggota','debit','Sisa pokok pinjaman angsuran, rinciannya di kartu pinjaman',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1202','Penyisihan Piutang Pinjaman','aset','pinjaman_anggota','kredit','Pengurang piutang untuk pinjaman yang diperkirakan tidak tertagih',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1203','Piutang Talangan Anggota','aset','pinjaman_anggota','debit','Sisa pokok talangan, rinciannya di daftar talangan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1204','Piutang Jasa Pinjaman','aset','piutang_bunga','debit','Jasa pinjaman yang sudah menjadi hak tetapi belum diterima',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1205','Penyisihan Piutang Jasa','aset','piutang_bunga','kredit','Pengurang piutang jasa yang diperkirakan tidak tertagih',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1206','Pinjaman kepada Koperasi Lain','aset','pinjaman_koperasi','debit','Pokok pinjaman yang diberikan kepada koperasi lain',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1207','Penyisihan Pinjaman Koperasi Lain','aset','pinjaman_koperasi','kredit','Pengurang pinjaman koperasi lain yang diperkirakan tidak tertagih',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1209','Piutang Lain-lain','aset','aset_lancar_lain','debit','Tagihan di luar pinjaman dan talangan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1301','Beban Dibayar di Muka','aset','aset_lancar_lain','debit','Sewa, asuransi, atau langganan yang dibayar lebih dulu',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1302','Pajak Dibayar di Muka','aset','aset_lancar_lain','debit','Pajak yang sudah disetor dan masih bisa diperhitungkan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1303','Persediaan Perlengkapan Kantor','aset','aset_lancar_lain','debit','Alat tulis dan barang cetakan yang belum dipakai',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1304','Uang Muka Kegiatan','aset','aset_lancar_lain','debit','Uang muka RAT atau kegiatan yang belum dipertanggungjawabkan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1401','Penyertaan pada Koperasi Sekunder','aset','investasi','debit','Simpanan pokok, wajib, atau penyertaan di koperasi sekunder',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1402','Investasi Jangka Panjang Lain','aset','investasi','debit','Penempatan dana lebih dari satu tahun',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1501','Tanah','aset','aset_tetap','debit','Tanah milik koperasi, tidak disusutkan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1502','Bangunan','aset','aset_tetap','debit','Harga perolehan bangunan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1503','Akumulasi Penyusutan Bangunan','aset','aset_tetap','kredit','Pengurang harga perolehan bangunan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1504','Peralatan dan Komputer','aset','aset_tetap','debit','Komputer, printer, dan peralatan kantor',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1505','Akumulasi Penyusutan Peralatan','aset','aset_tetap','kredit','Pengurang harga perolehan peralatan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1506','Kendaraan','aset','aset_tetap','debit','Harga perolehan kendaraan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1507','Akumulasi Penyusutan Kendaraan','aset','aset_tetap','kredit','Pengurang harga perolehan kendaraan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1508','Mebel dan Inventaris','aset','aset_tetap','debit','Meja, lemari, dan inventaris lain',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1509','Akumulasi Penyusutan Mebel dan Inventaris','aset','aset_tetap','kredit','Pengurang harga perolehan mebel dan inventaris',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1601','Perangkat Lunak','aset','aset_takberwujud','debit','Aplikasi atau lisensi yang dipakai lebih dari satu tahun',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1602','Akumulasi Amortisasi Perangkat Lunak','aset','aset_takberwujud','kredit','Pengurang harga perolehan perangkat lunak',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('1901','Aset Lain-lain','aset','aset_lain','debit','Aset tidak lancar yang tidak masuk pos lain',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2101','Tabungan Hari Raya','kewajiban','simpanan_anggota','kredit','Titipan tabungan hari raya, rinciannya per anggota',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2102','Tabungan Pendidikan','kewajiban','simpanan_anggota','kredit','Titipan tabungan pendidikan, rinciannya per anggota',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2190','Simpanan Koperasi Lain dan Anggotanya','kewajiban','simpanan_koperasi','kredit','Simpanan yang dititipkan koperasi lain',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2201','Utang SHU Anggota','kewajiban','utang_shu','kredit','SHU anggota yang sudah disahkan tetapi belum dibayar',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2202','Utang Jasa Pengurus','kewajiban','utang_shu','kredit','Bagian SHU untuk pengurus yang belum dibayar',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2203','Utang Souvenir','kewajiban','utang_shu','kredit','Bagian SHU untuk souvenir anggota atau RAT',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2204','Dana Pendidikan Perkoperasian','kewajiban','utang_shu','kredit','Dana pendidikan bila ditetapkan dalam RAT',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2205','Dana Sosial','kewajiban','utang_shu','kredit','Dana sosial bila ditetapkan dalam RAT',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2206','Utang Jasa Simpanan','kewajiban','utang_bunga','kredit','Jasa simpanan yang belum dibayarkan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2207','Utang Bunga Pinjaman','kewajiban','utang_bunga','kredit','Bunga atas pinjaman koperasi yang belum dibayar',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2208','Utang Pajak','kewajiban','utang_pajak','kredit','Pajak yang sudah dipotong atau terutang dan belum disetor',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2209','Beban yang Masih Harus Dibayar','kewajiban','liabilitas_lain','kredit','Beban periode berjalan yang belum dibayar',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2210','Pendapatan Diterima di Muka','kewajiban','liabilitas_lain','kredit','Uang yang diterima sebelum menjadi pendapatan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2211','Titipan Potongan Gaji','kewajiban','liabilitas_lain','kredit','Potongan gaji yang belum dibagi ke anggota',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2212','Utang kepada Mantan Anggota','kewajiban','liabilitas_lain','kredit','Hak anggota keluar yang belum diambil',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2219','Utang Lain-lain','kewajiban','liabilitas_lain','kredit','Kewajiban jangka pendek yang tidak masuk pos lain',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2301','Utang Pinjaman Bank','kewajiban','utang_pinjaman','kredit','Pokok pinjaman koperasi dari bank',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2302','Utang Pinjaman Koperasi Lain','kewajiban','utang_pinjaman','kredit','Pokok pinjaman dari koperasi lain',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2303','Utang Pinjaman LPDB','kewajiban','utang_pinjaman','kredit','Pokok pinjaman dari Lembaga Pengelola Dana Bergulir',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('2401','Liabilitas Imbalan Kerja','kewajiban','imbalan_kerja','kredit','Pesangon dan imbalan pascakerja karyawan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('3101','Simpanan Pokok','ekuitas','simpanan_pokok','kredit','Simpanan pokok anggota Aktif, rinciannya per anggota',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('3102','Simpanan Wajib','ekuitas','simpanan_wajib','kredit','Simpanan wajib anggota Aktif, rinciannya per anggota',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('3103','Hibah dan Donasi','ekuitas','ekuitas_lain','kredit','Modal sumbangan yang tidak perlu dikembalikan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('3201','Dana Cadangan','ekuitas','cadangan_umum','kredit','Cadangan yang disisihkan dari SHU',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('3202','Cadangan Risiko','ekuitas','cadangan_risiko','kredit','Cadangan untuk menutup risiko pinjaman',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('3301','SHU Tahun Berjalan','ekuitas','shu','kredit','Sisa hasil usaha yang belum dibagi',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('3302','Selisih Pembulatan','ekuitas','shu','kredit','Selisih pembulatan pembagian SHU',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('3303','SHU Tahun Lalu Belum Dibagi','ekuitas','shu','kredit','SHU tahun sebelumnya yang belum diputuskan RAT',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('3401','Koreksi Ekuitas','ekuitas','ekuitas_lain','kredit','Koreksi kesalahan periode lalu dan dampak penerapan standar baru',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('4101','Pendapatan Jasa Pinjaman','pendapatan','jasa','kredit','Jasa angsuran dan pelunasan pinjaman anggota',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('4102','Pendapatan Bunga Bank','pendapatan','hasil_investasi','kredit','Bunga rekening bank',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('4103','Pendapatan Jasa Talangan','pendapatan','jasa','kredit','Jasa talangan anggota',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('4104','Pendapatan Administrasi Pinjaman','pendapatan','usaha_lain','kredit','Biaya administrasi atau provisi dari anggota',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('4105','Pendapatan Denda Keterlambatan','pendapatan','usaha_lain','kredit','Denda yang ditetapkan dalam aturan koperasi',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('4106','Pendapatan Bunga Deposito','pendapatan','hasil_investasi','kredit','Bunga penempatan deposito',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('4107','Bagian SHU dari Koperasi Sekunder','pendapatan','hasil_investasi','kredit','SHU atau dividen dari penyertaan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('4108','Pemulihan Penyisihan Piutang','pendapatan','pendapatan_lain','kredit','Penyisihan yang dibalik karena piutang tertagih',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('4109','Pendapatan Lain-lain','pendapatan','pendapatan_lain','kredit','Pendapatan yang tidak masuk pos lain',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('4110','Pendapatan Hibah','pendapatan','pendapatan_lain','kredit','Hibah untuk kegiatan yang sudah dilaksanakan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('4111','Keuntungan Pelepasan Aset','pendapatan','pendapatan_lain','kredit','Selisih lebih penjualan aset tetap',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5101','Beban RAT','beban','beban_perkoperasian','debit','Pelaksanaan Rapat Anggota Tahunan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5102','Beban Administrasi','beban','beban_administrasi','debit','Pengeluaran administrasi umum kantor',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5103','Beban Honor','beban','beban_kepegawaian','debit','Honor petugas koperasi',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5104','Beban Pajak dan Biaya Bank','beban','beban_lain','debit','Pajak bunga dan biaya administrasi bank',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5105','Beban Penyisihan Piutang','beban','beban_penyisihan','debit','Pembentukan penyisihan pinjaman tidak tertagih',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5106','Beban Jasa Simpanan','beban','beban_bunga','debit','Jasa yang diberikan atas tabungan anggota',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5107','Beban Bunga Pinjaman','beban','beban_bunga','debit','Bunga atas pinjaman yang diterima koperasi',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5108','Beban Gaji dan Tunjangan','beban','beban_kepegawaian','debit','Gaji dan tunjangan karyawan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5109','Beban THR dan Imbalan Kerja','beban','beban_kepegawaian','debit','THR, pesangon, dan imbalan pascakerja',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5110','Beban Alat Tulis dan Cetakan','beban','beban_administrasi','debit','ATK, fotokopi, dan formulir',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5111','Beban Listrik, Air, Telepon, dan Internet','beban','beban_administrasi','debit','Tagihan utilitas kantor',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5112','Beban Transportasi dan Perjalanan','beban','beban_administrasi','debit','Perjalanan dinas dan transportasi',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5113','Beban Rapat dan Konsumsi','beban','beban_administrasi','debit','Konsumsi rapat rutin kantor',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5114','Beban Pemeliharaan','beban','beban_administrasi','debit','Perawatan peralatan, kendaraan, dan bangunan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5115','Beban Sewa','beban','beban_administrasi','debit','Sewa tempat atau peralatan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5116','Beban Jasa Profesional','beban','beban_administrasi','debit','Audit, notaris, dan konsultan',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5117','Beban Asuransi','beban','beban_administrasi','debit','Premi asuransi aset atau pinjaman',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5118','Beban Penyusutan Aset Tetap','beban','beban_penyusutan','debit','Penyusutan bangunan, peralatan, kendaraan, dan mebel',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5119','Beban Amortisasi','beban','beban_penyusutan','debit','Amortisasi perangkat lunak',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5120','Beban Usaha Lainnya','beban','beban_usaha_lain','debit','Beban usaha yang tidak masuk pos lain',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5201','Beban Honor Pengurus dan Pengawas','beban','beban_perkoperasian','debit','Honor pengurus dan pengawas',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5202','Beban Rapat Pengurus dan Pengawas','beban','beban_perkoperasian','debit','Rapat pengurus dan pengawas',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5203','Beban Pendidikan dan Pelatihan Anggota','beban','beban_perkoperasian','debit','Pelatihan pengurus, pengawas, dan anggota',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5204','Beban Kegiatan Sosial Anggota','beban','beban_perkoperasian','debit','Santunan dan kegiatan anggota',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5301','Kerugian Pelepasan Aset','beban','beban_lain','debit','Selisih kurang penjualan aset tetap',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5302','Beban Lain-lain','beban','beban_lain','debit','Beban di luar usaha yang tidak masuk pos lain',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('5401','Beban Pajak Penghasilan','beban','beban_pajak','debit','Pajak penghasilan badan koperasi',1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18');
+('1101','Kas','aset','kas','debit','Uang tunai yang dipegang bendahara',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1102','Bank','aset','kas','debit','Rekening bank utama koperasi',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1103','Deposito','aset','penempatan','debit','Deposito berjangka atas nama koperasi',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1104','Kas Kecil','aset','kas','debit','Uang tunai untuk pengeluaran harian bernilai kecil',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1105','Bank Rekening Kedua','aset','kas','debit','Rekening bank selain rekening utama',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1201','Piutang Pinjaman Anggota','aset','pinjaman_anggota','debit','Sisa pokok pinjaman angsuran, rinciannya di kartu pinjaman',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1202','Penyisihan Piutang Pinjaman','aset','pinjaman_anggota','kredit','Pengurang piutang untuk pinjaman yang diperkirakan tidak tertagih',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1203','Piutang Talangan Anggota','aset','pinjaman_anggota','debit','Sisa pokok talangan, rinciannya di daftar talangan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1204','Piutang Jasa Pinjaman','aset','piutang_bunga','debit','Jasa pinjaman yang sudah menjadi hak tetapi belum diterima',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1205','Penyisihan Piutang Jasa','aset','piutang_bunga','kredit','Pengurang piutang jasa yang diperkirakan tidak tertagih',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1206','Pinjaman kepada Koperasi Lain','aset','pinjaman_koperasi','debit','Pokok pinjaman yang diberikan kepada koperasi lain',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1207','Penyisihan Pinjaman Koperasi Lain','aset','pinjaman_koperasi','kredit','Pengurang pinjaman koperasi lain yang diperkirakan tidak tertagih',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1209','Piutang Lain-lain','aset','aset_lancar_lain','debit','Tagihan di luar pinjaman dan talangan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1301','Beban Dibayar di Muka','aset','aset_lancar_lain','debit','Sewa, asuransi, atau langganan yang dibayar lebih dulu',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1302','Pajak Dibayar di Muka','aset','aset_lancar_lain','debit','Pajak yang sudah disetor dan masih bisa diperhitungkan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1303','Persediaan Perlengkapan Kantor','aset','aset_lancar_lain','debit','Alat tulis dan barang cetakan yang belum dipakai',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1304','Uang Muka Kegiatan','aset','aset_lancar_lain','debit','Uang muka RAT atau kegiatan yang belum dipertanggungjawabkan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1401','Penyertaan pada Koperasi Sekunder','aset','investasi','debit','Simpanan pokok, wajib, atau penyertaan di koperasi sekunder',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1402','Investasi Jangka Panjang Lain','aset','investasi','debit','Penempatan dana lebih dari satu tahun',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1501','Tanah','aset','aset_tetap','debit','Tanah milik koperasi, tidak disusutkan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1502','Bangunan','aset','aset_tetap','debit','Harga perolehan bangunan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1503','Akumulasi Penyusutan Bangunan','aset','aset_tetap','kredit','Pengurang harga perolehan bangunan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1504','Peralatan dan Komputer','aset','aset_tetap','debit','Komputer, printer, dan peralatan kantor',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1505','Akumulasi Penyusutan Peralatan','aset','aset_tetap','kredit','Pengurang harga perolehan peralatan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1506','Kendaraan','aset','aset_tetap','debit','Harga perolehan kendaraan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1507','Akumulasi Penyusutan Kendaraan','aset','aset_tetap','kredit','Pengurang harga perolehan kendaraan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1508','Mebel dan Inventaris','aset','aset_tetap','debit','Meja, lemari, dan inventaris lain',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1509','Akumulasi Penyusutan Mebel dan Inventaris','aset','aset_tetap','kredit','Pengurang harga perolehan mebel dan inventaris',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1601','Perangkat Lunak','aset','aset_takberwujud','debit','Aplikasi atau lisensi yang dipakai lebih dari satu tahun',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1602','Akumulasi Amortisasi Perangkat Lunak','aset','aset_takberwujud','kredit','Pengurang harga perolehan perangkat lunak',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('1901','Aset Lain-lain','aset','aset_lain','debit','Aset tidak lancar yang tidak masuk pos lain',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2101','Tabungan Hari Raya','kewajiban','simpanan_anggota','kredit','Titipan tabungan hari raya, rinciannya per anggota',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2102','Tabungan Pendidikan','kewajiban','simpanan_anggota','kredit','Titipan tabungan pendidikan, rinciannya per anggota',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2190','Simpanan Koperasi Lain dan Anggotanya','kewajiban','simpanan_koperasi','kredit','Simpanan yang dititipkan koperasi lain',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2201','Utang SHU Anggota','kewajiban','utang_shu','kredit','SHU anggota yang sudah disahkan tetapi belum dibayar',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2202','Utang Jasa Pengurus','kewajiban','utang_shu','kredit','Bagian SHU untuk pengurus yang belum dibayar',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2203','Utang Souvenir','kewajiban','utang_shu','kredit','Bagian SHU untuk souvenir anggota atau RAT',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2204','Dana Pendidikan Perkoperasian','kewajiban','utang_shu','kredit','Dana pendidikan bila ditetapkan dalam RAT',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2205','Dana Sosial','kewajiban','utang_shu','kredit','Dana sosial bila ditetapkan dalam RAT',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2206','Utang Jasa Simpanan','kewajiban','utang_bunga','kredit','Jasa simpanan yang belum dibayarkan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2207','Utang Bunga Pinjaman','kewajiban','utang_bunga','kredit','Bunga atas pinjaman koperasi yang belum dibayar',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2208','Utang Pajak','kewajiban','utang_pajak','kredit','Pajak yang sudah dipotong atau terutang dan belum disetor',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2209','Beban yang Masih Harus Dibayar','kewajiban','liabilitas_lain','kredit','Beban periode berjalan yang belum dibayar',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2210','Pendapatan Diterima di Muka','kewajiban','liabilitas_lain','kredit','Uang yang diterima sebelum menjadi pendapatan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2211','Titipan Potongan Gaji','kewajiban','liabilitas_lain','kredit','Potongan gaji yang belum dibagi ke anggota',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2212','Utang kepada Mantan Anggota','kewajiban','liabilitas_lain','kredit','Hak anggota keluar yang belum diambil',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2219','Utang Lain-lain','kewajiban','liabilitas_lain','kredit','Kewajiban jangka pendek yang tidak masuk pos lain',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2301','Utang Pinjaman Bank','kewajiban','utang_pinjaman','kredit','Pokok pinjaman koperasi dari bank',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2302','Utang Pinjaman Koperasi Lain','kewajiban','utang_pinjaman','kredit','Pokok pinjaman dari koperasi lain',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2303','Utang Pinjaman LPDB','kewajiban','utang_pinjaman','kredit','Pokok pinjaman dari Lembaga Pengelola Dana Bergulir',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('2401','Liabilitas Imbalan Kerja','kewajiban','imbalan_kerja','kredit','Pesangon dan imbalan pascakerja karyawan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('3101','Simpanan Pokok','ekuitas','simpanan_pokok','kredit','Simpanan pokok anggota Aktif, rinciannya per anggota',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('3102','Simpanan Wajib','ekuitas','simpanan_wajib','kredit','Simpanan wajib anggota Aktif, rinciannya per anggota',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('3103','Hibah dan Donasi','ekuitas','ekuitas_lain','kredit','Modal sumbangan yang tidak perlu dikembalikan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('3201','Dana Cadangan','ekuitas','cadangan_umum','kredit','Cadangan yang disisihkan dari SHU',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('3202','Cadangan Risiko','ekuitas','cadangan_risiko','kredit','Cadangan untuk menutup risiko pinjaman',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('3301','SHU Tahun Berjalan','ekuitas','shu','kredit','Sisa hasil usaha yang belum dibagi',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('3302','Selisih Pembulatan','ekuitas','shu','kredit','Selisih pembulatan pembagian SHU',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('3303','SHU Tahun Lalu Belum Dibagi','ekuitas','shu','kredit','SHU tahun sebelumnya yang belum diputuskan RAT',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('3401','Koreksi Ekuitas','ekuitas','ekuitas_lain','kredit','Koreksi kesalahan periode lalu dan dampak penerapan standar baru',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('4101','Pendapatan Jasa Pinjaman','pendapatan','jasa','kredit','Jasa angsuran dan pelunasan pinjaman anggota',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('4102','Pendapatan Bunga Bank','pendapatan','hasil_investasi','kredit','Bunga rekening bank',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('4103','Pendapatan Jasa Talangan','pendapatan','jasa','kredit','Jasa talangan anggota',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('4104','Pendapatan Administrasi Pinjaman','pendapatan','usaha_lain','kredit','Biaya administrasi atau provisi dari anggota',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('4105','Pendapatan Denda Keterlambatan','pendapatan','usaha_lain','kredit','Denda yang ditetapkan dalam aturan koperasi',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('4106','Pendapatan Bunga Deposito','pendapatan','hasil_investasi','kredit','Bunga penempatan deposito',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('4107','Bagian SHU dari Koperasi Sekunder','pendapatan','hasil_investasi','kredit','SHU atau dividen dari penyertaan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('4108','Pemulihan Penyisihan Piutang','pendapatan','pendapatan_lain','kredit','Penyisihan yang dibalik karena piutang tertagih',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('4109','Pendapatan Lain-lain','pendapatan','pendapatan_lain','kredit','Pendapatan yang tidak masuk pos lain',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('4110','Pendapatan Hibah','pendapatan','pendapatan_lain','kredit','Hibah untuk kegiatan yang sudah dilaksanakan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('4111','Keuntungan Pelepasan Aset','pendapatan','pendapatan_lain','kredit','Selisih lebih penjualan aset tetap',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5101','Beban RAT','beban','beban_perkoperasian','debit','Pelaksanaan Rapat Anggota Tahunan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5102','Beban Administrasi','beban','beban_administrasi','debit','Pengeluaran administrasi umum kantor',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5103','Beban Honor','beban','beban_kepegawaian','debit','Honor petugas koperasi',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5104','Beban Pajak dan Biaya Bank','beban','beban_lain','debit','Pajak bunga dan biaya administrasi bank',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5105','Beban Penyisihan Piutang','beban','beban_penyisihan','debit','Pembentukan penyisihan pinjaman tidak tertagih',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5106','Beban Jasa Simpanan','beban','beban_bunga','debit','Jasa yang diberikan atas tabungan anggota',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5107','Beban Bunga Pinjaman','beban','beban_bunga','debit','Bunga atas pinjaman yang diterima koperasi',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5108','Beban Gaji dan Tunjangan','beban','beban_kepegawaian','debit','Gaji dan tunjangan karyawan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5109','Beban THR dan Imbalan Kerja','beban','beban_kepegawaian','debit','THR, pesangon, dan imbalan pascakerja',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5110','Beban Alat Tulis dan Cetakan','beban','beban_administrasi','debit','ATK, fotokopi, dan formulir',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5111','Beban Listrik, Air, Telepon, dan Internet','beban','beban_administrasi','debit','Tagihan utilitas kantor',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5112','Beban Transportasi dan Perjalanan','beban','beban_administrasi','debit','Perjalanan dinas dan transportasi',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5113','Beban Rapat dan Konsumsi','beban','beban_administrasi','debit','Konsumsi rapat rutin kantor',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5114','Beban Pemeliharaan','beban','beban_administrasi','debit','Perawatan peralatan, kendaraan, dan bangunan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5115','Beban Sewa','beban','beban_administrasi','debit','Sewa tempat atau peralatan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5116','Beban Jasa Profesional','beban','beban_administrasi','debit','Audit, notaris, dan konsultan',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5117','Beban Asuransi','beban','beban_administrasi','debit','Premi asuransi aset atau pinjaman',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5118','Beban Penyusutan Aset Tetap','beban','beban_penyusutan','debit','Penyusutan bangunan, peralatan, kendaraan, dan mebel',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5119','Beban Amortisasi','beban','beban_penyusutan','debit','Amortisasi perangkat lunak',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5120','Beban Usaha Lainnya','beban','beban_usaha_lain','debit','Beban usaha yang tidak masuk pos lain',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5201','Beban Honor Pengurus dan Pengawas','beban','beban_perkoperasian','debit','Honor pengurus dan pengawas',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5202','Beban Rapat Pengurus dan Pengawas','beban','beban_perkoperasian','debit','Rapat pengurus dan pengawas',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5203','Beban Pendidikan dan Pelatihan Anggota','beban','beban_perkoperasian','debit','Pelatihan pengurus, pengawas, dan anggota',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5204','Beban Kegiatan Sosial Anggota','beban','beban_perkoperasian','debit','Santunan dan kegiatan anggota',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5301','Kerugian Pelepasan Aset','beban','beban_lain','debit','Selisih kurang penjualan aset tetap',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5302','Beban Lain-lain','beban','beban_lain','debit','Beban di luar usaha yang tidak masuk pos lain',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('5401','Beban Pajak Penghasilan','beban','beban_pajak','debit','Pajak penghasilan badan koperasi',1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40');
 
 DROP TABLE IF EXISTS `anggota`;
 CREATE TABLE `anggota` (
@@ -178,11 +178,14 @@ CREATE TABLE `anggota_keluar` (
   KEY `anggota_keluar_dibayar_oleh_foreign` (`dibayar_oleh`),
   KEY `anggota_keluar_diputuskan_oleh_foreign` (`diputuskan_oleh`),
   KEY `anggota_keluar_status_index` (`status`),
+  KEY `anggota_keluar_akun_kode_foreign` (`akun_kode`),
+  CONSTRAINT `anggota_keluar_akun_kode_foreign` FOREIGN KEY (`akun_kode`) REFERENCES `akun` (`kode`) ON UPDATE CASCADE,
   CONSTRAINT `anggota_keluar_anggota_id_foreign` FOREIGN KEY (`anggota_id`) REFERENCES `anggota` (`id`),
   CONSTRAINT `anggota_keluar_dibayar_oleh_foreign` FOREIGN KEY (`dibayar_oleh`) REFERENCES `users` (`id`),
   CONSTRAINT `anggota_keluar_dibuat_oleh_foreign` FOREIGN KEY (`dibuat_oleh`) REFERENCES `users` (`id`),
   CONSTRAINT `anggota_keluar_diputuskan_oleh_foreign` FOREIGN KEY (`diputuskan_oleh`) REFERENCES `users` (`id`),
-  CONSTRAINT `anggota_keluar_jurnal_id_foreign` FOREIGN KEY (`jurnal_id`) REFERENCES `jurnal` (`id`)
+  CONSTRAINT `anggota_keluar_jurnal_id_foreign` FOREIGN KEY (`jurnal_id`) REFERENCES `jurnal` (`id`),
+  CONSTRAINT `cek_keluar` CHECK (`bersih` = `hak` - `kewajiban` and `shu` >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 DROP TABLE IF EXISTS `cache`;
@@ -246,7 +249,8 @@ CREATE TABLE `jadwal_angsuran` (
   KEY `jadwal_angsuran_status_jatuh_tempo_index` (`status`,`jatuh_tempo`),
   KEY `jadwal_angsuran_pembayaran_id_foreign` (`pembayaran_id`),
   CONSTRAINT `jadwal_angsuran_pembayaran_id_foreign` FOREIGN KEY (`pembayaran_id`) REFERENCES `pembayaran_pinjaman` (`id`),
-  CONSTRAINT `jadwal_angsuran_pinjaman_id_foreign` FOREIGN KEY (`pinjaman_id`) REFERENCES `pinjaman` (`id`) ON DELETE CASCADE
+  CONSTRAINT `jadwal_angsuran_pinjaman_id_foreign` FOREIGN KEY (`pinjaman_id`) REFERENCES `pinjaman` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `cek_jadwal` CHECK (`pokok` >= 0 and `jasa` >= 0 and `sisa_sesudah` >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 DROP TABLE IF EXISTS `jenis_simpanan`;
@@ -271,10 +275,10 @@ CREATE TABLE `jenis_simpanan` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `jenis_simpanan` (`id`,`kode`,`nama`,`akun_kode`,`kategori`,`frekuensi`,`nominal`,`berlaku_mulai`,`hanya_aktif`,`bawaan`,`aktif`,`created_at`,`updated_at`) VALUES
-(1,'pokok','Simpanan Pokok','3101','ekuitas','bulanan',100000,'2026-01-01',1,1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-(2,'wajib','Simpanan Wajib','3102','ekuitas','sekali',10000,'2026-01-01',1,1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-(3,'hari_raya','Tabungan Hari Raya','2101','kewajiban','bulanan',50000,'2026-01-01',0,1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-(4,'pendidikan','Tabungan Pendidikan','2102','kewajiban','bulanan',50000,'2026-01-01',0,1,1,'2026-12-31 16:59:18','2026-12-31 16:59:18');
+(1,'pokok','Simpanan Pokok','3101','ekuitas','bulanan',100000,'2026-01-01',1,1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+(2,'wajib','Simpanan Wajib','3102','ekuitas','sekali',10000,'2026-01-01',1,1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+(3,'hari_raya','Tabungan Hari Raya','2101','kewajiban','bulanan',50000,'2026-01-01',0,1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+(4,'pendidikan','Tabungan Pendidikan','2102','kewajiban','bulanan',50000,'2026-01-01',0,1,1,'2027-01-01 07:55:40','2027-01-01 07:55:40');
 
 DROP TABLE IF EXISTS `jobs`;
 CREATE TABLE `jobs` (
@@ -374,7 +378,8 @@ INSERT INTO `migrations` (`id`,`migration`,`batch`) VALUES
 (1,'0001_01_01_000000_create_users_table',1),
 (2,'0001_01_01_000001_create_cache_table',1),
 (3,'0001_01_01_000002_create_jobs_table',1),
-(4,'2026_12_31_000001_buat_tabel_koperasi',1);
+(4,'2026_12_31_000001_buat_tabel_koperasi',1),
+(5,'2027_01_01_000001_perkuat_relasi_data',1);
 
 DROP TABLE IF EXISTS `nominal_anggota`;
 CREATE TABLE `nominal_anggota` (
@@ -429,6 +434,8 @@ CREATE TABLE `pembayaran_pinjaman` (
   KEY `pembayaran_pinjaman_jurnal_id_foreign` (`jurnal_id`),
   KEY `pembayaran_pinjaman_user_id_foreign` (`user_id`),
   KEY `pembayaran_pinjaman_tanggal_index` (`tanggal`),
+  KEY `pembayaran_pinjaman_akun_kode_foreign` (`akun_kode`),
+  CONSTRAINT `pembayaran_pinjaman_akun_kode_foreign` FOREIGN KEY (`akun_kode`) REFERENCES `akun` (`kode`) ON UPDATE CASCADE,
   CONSTRAINT `pembayaran_pinjaman_anggota_id_foreign` FOREIGN KEY (`anggota_id`) REFERENCES `anggota` (`id`),
   CONSTRAINT `pembayaran_pinjaman_jurnal_id_foreign` FOREIGN KEY (`jurnal_id`) REFERENCES `jurnal` (`id`),
   CONSTRAINT `pembayaran_pinjaman_membalik_id_foreign` FOREIGN KEY (`membalik_id`) REFERENCES `pembayaran_pinjaman` (`id`),
@@ -459,6 +466,8 @@ CREATE TABLE `pembayaran_talangan` (
   KEY `pembayaran_talangan_jurnal_id_foreign` (`jurnal_id`),
   KEY `pembayaran_talangan_user_id_foreign` (`user_id`),
   KEY `pembayaran_talangan_tanggal_index` (`tanggal`),
+  KEY `pembayaran_talangan_akun_kode_foreign` (`akun_kode`),
+  CONSTRAINT `pembayaran_talangan_akun_kode_foreign` FOREIGN KEY (`akun_kode`) REFERENCES `akun` (`kode`) ON UPDATE CASCADE,
   CONSTRAINT `pembayaran_talangan_anggota_id_foreign` FOREIGN KEY (`anggota_id`) REFERENCES `anggota` (`id`),
   CONSTRAINT `pembayaran_talangan_jurnal_id_foreign` FOREIGN KEY (`jurnal_id`) REFERENCES `jurnal` (`id`),
   CONSTRAINT `pembayaran_talangan_membalik_id_foreign` FOREIGN KEY (`membalik_id`) REFERENCES `pembayaran_talangan` (`id`),
@@ -489,10 +498,13 @@ CREATE TABLE `pencairan` (
   KEY `pencairan_dibuat_oleh_foreign` (`dibuat_oleh`),
   KEY `pencairan_diputuskan_oleh_foreign` (`diputuskan_oleh`),
   KEY `pencairan_status_index` (`status`),
+  KEY `pencairan_akun_kode_foreign` (`akun_kode`),
+  CONSTRAINT `pencairan_akun_kode_foreign` FOREIGN KEY (`akun_kode`) REFERENCES `akun` (`kode`) ON UPDATE CASCADE,
   CONSTRAINT `pencairan_dibuat_oleh_foreign` FOREIGN KEY (`dibuat_oleh`) REFERENCES `users` (`id`),
   CONSTRAINT `pencairan_diputuskan_oleh_foreign` FOREIGN KEY (`diputuskan_oleh`) REFERENCES `users` (`id`),
   CONSTRAINT `pencairan_jenis_simpanan_id_foreign` FOREIGN KEY (`jenis_simpanan_id`) REFERENCES `jenis_simpanan` (`id`),
-  CONSTRAINT `pencairan_jurnal_id_foreign` FOREIGN KEY (`jurnal_id`) REFERENCES `jurnal` (`id`)
+  CONSTRAINT `pencairan_jurnal_id_foreign` FOREIGN KEY (`jurnal_id`) REFERENCES `jurnal` (`id`),
+  CONSTRAINT `cek_pencairan_total` CHECK (`total` > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 DROP TABLE IF EXISTS `pencairan_item`;
@@ -503,7 +515,8 @@ CREATE TABLE `pencairan_item` (
   PRIMARY KEY (`pencairan_id`,`anggota_id`),
   KEY `pencairan_item_anggota_id_foreign` (`anggota_id`),
   CONSTRAINT `pencairan_item_anggota_id_foreign` FOREIGN KEY (`anggota_id`) REFERENCES `anggota` (`id`),
-  CONSTRAINT `pencairan_item_pencairan_id_foreign` FOREIGN KEY (`pencairan_id`) REFERENCES `pencairan` (`id`) ON DELETE CASCADE
+  CONSTRAINT `pencairan_item_pencairan_id_foreign` FOREIGN KEY (`pencairan_id`) REFERENCES `pencairan` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `cek_pencairan_item` CHECK (`nominal` > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 DROP TABLE IF EXISTS `pengaturan`;
@@ -550,12 +563,12 @@ CREATE TABLE `peran` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `peran` (`id`,`nama`,`deskripsi`,`cakupan`,`izin`,`bawaan`,`created_at`,`updated_at`) VALUES
-('anggota','Anggota','Hanya melihat data keanggotaan miliknya sendiri dan boleh mengajukan pinjaman.','sendiri','[\"dasbor.lihat\",\"keanggotaan_data.lihat\",\"keanggotaan_data.cetak\",\"pinjaman_pengajuan.lihat\",\"pinjaman_pengajuan.tambah\",\"pinjaman_pengajuan.cetak\"]',1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('bendahara','Bendahara','Mengelola keanggotaan, simpanan, pinjaman, kas dan bank, menghitung SHU, daftar akun, dan tutup buku.','semua','[\"dasbor.lihat\",\"dasbor.cetak\",\"keanggotaan_data.lihat\",\"keanggotaan_data.tambah\",\"keanggotaan_data.ubah\",\"keanggotaan_data.batalkan\",\"keanggotaan_data.cetak\",\"keanggotaan_pendaftaran.lihat\",\"keanggotaan_pendaftaran.tambah\",\"keanggotaan_pendaftaran.ubah\",\"keanggotaan_pendaftaran.batalkan\",\"keanggotaan_pendaftaran.cetak\",\"keanggotaan_keluar.lihat\",\"keanggotaan_keluar.tambah\",\"keanggotaan_keluar.ubah\",\"keanggotaan_keluar.batalkan\",\"keanggotaan_keluar.cetak\",\"simpanan.lihat\",\"simpanan.tambah\",\"simpanan.ubah\",\"simpanan.batalkan\",\"simpanan.cetak\",\"pinjaman_pengajuan.lihat\",\"pinjaman_pengajuan.tambah\",\"pinjaman_pengajuan.ubah\",\"pinjaman_pengajuan.batalkan\",\"pinjaman_pengajuan.cetak\",\"pinjaman.lihat\",\"pinjaman.tambah\",\"pinjaman.ubah\",\"pinjaman.batalkan\",\"pinjaman.cetak\",\"kas_bank.lihat\",\"kas_bank.tambah\",\"kas_bank.ubah\",\"kas_bank.batalkan\",\"kas_bank.cetak\",\"shu.lihat\",\"shu.tambah\",\"shu.ubah\",\"shu.batalkan\",\"shu.cetak\",\"laporan.lihat\",\"laporan.tambah\",\"laporan.ubah\",\"laporan.cetak\",\"pengaturan_akun.lihat\",\"pengaturan_akun.tambah\",\"pengaturan_akun.ubah\",\"pengaturan_akun.cetak\",\"pengaturan_tutup_buku.lihat\",\"pengaturan_tutup_buku.tambah\",\"pengaturan_tutup_buku.ubah\",\"pengaturan_tutup_buku.cetak\",\"pengaturan_log.lihat\",\"pengaturan_log.cetak\"]',1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('ketua','Ketua','Melihat seluruh data dan laporan, menyetujui pinjaman, pencairan, pengeluaran, anggota keluar, dan mengesahkan SHU.','semua','[\"dasbor.lihat\",\"dasbor.cetak\",\"keanggotaan_data.lihat\",\"keanggotaan_data.cetak\",\"keanggotaan_pendaftaran.lihat\",\"keanggotaan_pendaftaran.setujui\",\"keanggotaan_pendaftaran.cetak\",\"keanggotaan_keluar.lihat\",\"keanggotaan_keluar.setujui\",\"keanggotaan_keluar.cetak\",\"simpanan.lihat\",\"simpanan.setujui\",\"simpanan.cetak\",\"pinjaman_pengajuan.lihat\",\"pinjaman_pengajuan.setujui\",\"pinjaman_pengajuan.cetak\",\"pinjaman.lihat\",\"pinjaman.setujui\",\"pinjaman.cetak\",\"kas_bank.lihat\",\"kas_bank.setujui\",\"kas_bank.cetak\",\"shu.lihat\",\"shu.setujui\",\"shu.cetak\",\"laporan.lihat\",\"laporan.setujui\",\"laporan.cetak\",\"pengaturan_umum.lihat\",\"pengaturan_umum.cetak\",\"pengaturan_akun.lihat\",\"pengaturan_akun.cetak\",\"pengaturan_tutup_buku.lihat\",\"pengaturan_tutup_buku.cetak\",\"pengaturan_log.lihat\",\"pengaturan_log.cetak\"]',1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('pengawas','Pengawas','Membaca seluruh data, laporan, dan log aktivitas, serta memeriksa draf SHU.','semua','[\"dasbor.lihat\",\"dasbor.cetak\",\"keanggotaan_data.lihat\",\"keanggotaan_data.cetak\",\"keanggotaan_pendaftaran.lihat\",\"keanggotaan_pendaftaran.cetak\",\"keanggotaan_keluar.lihat\",\"keanggotaan_keluar.cetak\",\"simpanan.lihat\",\"simpanan.cetak\",\"pinjaman_pengajuan.lihat\",\"pinjaman_pengajuan.cetak\",\"pinjaman.lihat\",\"pinjaman.cetak\",\"kas_bank.lihat\",\"kas_bank.cetak\",\"shu.lihat\",\"shu.cetak\",\"laporan.lihat\",\"laporan.cetak\",\"pengaturan_umum.lihat\",\"pengaturan_umum.cetak\",\"pengaturan_akun.lihat\",\"pengaturan_akun.cetak\",\"pengaturan_tutup_buku.lihat\",\"pengaturan_tutup_buku.cetak\",\"pengaturan_log.lihat\",\"pengaturan_log.cetak\",\"pengaturan_pengguna.lihat\",\"pengaturan_peran.lihat\"]',1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('petugas','Petugas','Melakukan input transaksi harian dan mencetak laporan harian tanpa menyetujui atau mengubah peran.','semua','[\"dasbor.lihat\",\"keanggotaan_data.lihat\",\"keanggotaan_data.tambah\",\"keanggotaan_data.cetak\",\"keanggotaan_pendaftaran.lihat\",\"keanggotaan_pendaftaran.tambah\",\"keanggotaan_pendaftaran.cetak\",\"simpanan.lihat\",\"simpanan.tambah\",\"simpanan.cetak\",\"pinjaman_pengajuan.lihat\",\"pinjaman_pengajuan.tambah\",\"pinjaman_pengajuan.cetak\",\"pinjaman.lihat\",\"pinjaman.tambah\",\"pinjaman.cetak\",\"kas_bank.lihat\",\"kas_bank.tambah\",\"kas_bank.cetak\",\"laporan.lihat\",\"laporan.cetak\"]',1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-('super_admin','Super Admin','Hak akses penuh untuk mengelola seluruh menu, pengguna, peran, dan keamanan sistem.','semua','[\"dasbor.lihat\",\"dasbor.tambah\",\"dasbor.ubah\",\"dasbor.batalkan\",\"dasbor.setujui\",\"dasbor.cetak\",\"keanggotaan_data.lihat\",\"keanggotaan_data.tambah\",\"keanggotaan_data.ubah\",\"keanggotaan_data.batalkan\",\"keanggotaan_data.setujui\",\"keanggotaan_data.cetak\",\"keanggotaan_pendaftaran.lihat\",\"keanggotaan_pendaftaran.tambah\",\"keanggotaan_pendaftaran.ubah\",\"keanggotaan_pendaftaran.batalkan\",\"keanggotaan_pendaftaran.setujui\",\"keanggotaan_pendaftaran.cetak\",\"keanggotaan_keluar.lihat\",\"keanggotaan_keluar.tambah\",\"keanggotaan_keluar.ubah\",\"keanggotaan_keluar.batalkan\",\"keanggotaan_keluar.setujui\",\"keanggotaan_keluar.cetak\",\"simpanan.lihat\",\"simpanan.tambah\",\"simpanan.ubah\",\"simpanan.batalkan\",\"simpanan.setujui\",\"simpanan.cetak\",\"pinjaman_pengajuan.lihat\",\"pinjaman_pengajuan.tambah\",\"pinjaman_pengajuan.ubah\",\"pinjaman_pengajuan.batalkan\",\"pinjaman_pengajuan.setujui\",\"pinjaman_pengajuan.cetak\",\"pinjaman.lihat\",\"pinjaman.tambah\",\"pinjaman.ubah\",\"pinjaman.batalkan\",\"pinjaman.setujui\",\"pinjaman.cetak\",\"kas_bank.lihat\",\"kas_bank.tambah\",\"kas_bank.ubah\",\"kas_bank.batalkan\",\"kas_bank.setujui\",\"kas_bank.cetak\",\"shu.lihat\",\"shu.tambah\",\"shu.ubah\",\"shu.batalkan\",\"shu.setujui\",\"shu.cetak\",\"laporan.lihat\",\"laporan.tambah\",\"laporan.ubah\",\"laporan.batalkan\",\"laporan.setujui\",\"laporan.cetak\",\"pengaturan_umum.lihat\",\"pengaturan_umum.tambah\",\"pengaturan_umum.ubah\",\"pengaturan_umum.batalkan\",\"pengaturan_umum.setujui\",\"pengaturan_umum.cetak\",\"pengaturan_akun.lihat\",\"pengaturan_akun.tambah\",\"pengaturan_akun.ubah\",\"pengaturan_akun.batalkan\",\"pengaturan_akun.setujui\",\"pengaturan_akun.cetak\",\"pengaturan_tutup_buku.lihat\",\"pengaturan_tutup_buku.tambah\",\"pengaturan_tutup_buku.ubah\",\"pengaturan_tutup_buku.batalkan\",\"pengaturan_tutup_buku.setujui\",\"pengaturan_tutup_buku.cetak\",\"pengaturan_pengguna.lihat\",\"pengaturan_pengguna.tambah\",\"pengaturan_pengguna.ubah\",\"pengaturan_pengguna.batalkan\",\"pengaturan_pengguna.setujui\",\"pengaturan_pengguna.cetak\",\"pengaturan_peran.lihat\",\"pengaturan_peran.tambah\",\"pengaturan_peran.ubah\",\"pengaturan_peran.batalkan\",\"pengaturan_peran.setujui\",\"pengaturan_peran.cetak\",\"pengaturan_log.lihat\",\"pengaturan_log.tambah\",\"pengaturan_log.ubah\",\"pengaturan_log.batalkan\",\"pengaturan_log.setujui\",\"pengaturan_log.cetak\"]',1,'2026-12-31 16:59:18','2026-12-31 16:59:18');
+('anggota','Anggota','Hanya melihat data keanggotaan miliknya sendiri dan boleh mengajukan pinjaman.','sendiri','[\"dasbor.lihat\",\"keanggotaan_data.lihat\",\"keanggotaan_data.cetak\",\"pinjaman_pengajuan.lihat\",\"pinjaman_pengajuan.tambah\",\"pinjaman_pengajuan.cetak\"]',1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('bendahara','Bendahara','Mengelola keanggotaan, simpanan, pinjaman, kas dan bank, menghitung SHU, daftar akun, dan tutup buku.','semua','[\"dasbor.lihat\",\"dasbor.cetak\",\"keanggotaan_data.lihat\",\"keanggotaan_data.tambah\",\"keanggotaan_data.ubah\",\"keanggotaan_data.batalkan\",\"keanggotaan_data.cetak\",\"keanggotaan_pendaftaran.lihat\",\"keanggotaan_pendaftaran.tambah\",\"keanggotaan_pendaftaran.ubah\",\"keanggotaan_pendaftaran.batalkan\",\"keanggotaan_pendaftaran.cetak\",\"keanggotaan_keluar.lihat\",\"keanggotaan_keluar.tambah\",\"keanggotaan_keluar.ubah\",\"keanggotaan_keluar.batalkan\",\"keanggotaan_keluar.cetak\",\"simpanan.lihat\",\"simpanan.tambah\",\"simpanan.ubah\",\"simpanan.batalkan\",\"simpanan.cetak\",\"pinjaman_pengajuan.lihat\",\"pinjaman_pengajuan.tambah\",\"pinjaman_pengajuan.ubah\",\"pinjaman_pengajuan.batalkan\",\"pinjaman_pengajuan.cetak\",\"pinjaman.lihat\",\"pinjaman.tambah\",\"pinjaman.ubah\",\"pinjaman.batalkan\",\"pinjaman.cetak\",\"kas_bank.lihat\",\"kas_bank.tambah\",\"kas_bank.ubah\",\"kas_bank.batalkan\",\"kas_bank.cetak\",\"shu.lihat\",\"shu.tambah\",\"shu.ubah\",\"shu.batalkan\",\"shu.cetak\",\"laporan.lihat\",\"laporan.tambah\",\"laporan.ubah\",\"laporan.cetak\",\"pengaturan_akun.lihat\",\"pengaturan_akun.tambah\",\"pengaturan_akun.ubah\",\"pengaturan_akun.cetak\",\"pengaturan_tutup_buku.lihat\",\"pengaturan_tutup_buku.tambah\",\"pengaturan_tutup_buku.ubah\",\"pengaturan_tutup_buku.cetak\",\"pengaturan_log.lihat\",\"pengaturan_log.cetak\"]',1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('ketua','Ketua','Melihat seluruh data dan laporan, menyetujui pinjaman, pencairan, pengeluaran, anggota keluar, dan mengesahkan SHU.','semua','[\"dasbor.lihat\",\"dasbor.cetak\",\"keanggotaan_data.lihat\",\"keanggotaan_data.cetak\",\"keanggotaan_pendaftaran.lihat\",\"keanggotaan_pendaftaran.setujui\",\"keanggotaan_pendaftaran.cetak\",\"keanggotaan_keluar.lihat\",\"keanggotaan_keluar.setujui\",\"keanggotaan_keluar.cetak\",\"simpanan.lihat\",\"simpanan.setujui\",\"simpanan.cetak\",\"pinjaman_pengajuan.lihat\",\"pinjaman_pengajuan.setujui\",\"pinjaman_pengajuan.cetak\",\"pinjaman.lihat\",\"pinjaman.setujui\",\"pinjaman.cetak\",\"kas_bank.lihat\",\"kas_bank.setujui\",\"kas_bank.cetak\",\"shu.lihat\",\"shu.setujui\",\"shu.cetak\",\"laporan.lihat\",\"laporan.setujui\",\"laporan.cetak\",\"pengaturan_umum.lihat\",\"pengaturan_umum.cetak\",\"pengaturan_akun.lihat\",\"pengaturan_akun.cetak\",\"pengaturan_tutup_buku.lihat\",\"pengaturan_tutup_buku.cetak\",\"pengaturan_log.lihat\",\"pengaturan_log.cetak\"]',1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('pengawas','Pengawas','Membaca seluruh data, laporan, dan log aktivitas, serta memeriksa draf SHU.','semua','[\"dasbor.lihat\",\"dasbor.cetak\",\"keanggotaan_data.lihat\",\"keanggotaan_data.cetak\",\"keanggotaan_pendaftaran.lihat\",\"keanggotaan_pendaftaran.cetak\",\"keanggotaan_keluar.lihat\",\"keanggotaan_keluar.cetak\",\"simpanan.lihat\",\"simpanan.cetak\",\"pinjaman_pengajuan.lihat\",\"pinjaman_pengajuan.cetak\",\"pinjaman.lihat\",\"pinjaman.cetak\",\"kas_bank.lihat\",\"kas_bank.cetak\",\"shu.lihat\",\"shu.cetak\",\"laporan.lihat\",\"laporan.cetak\",\"pengaturan_umum.lihat\",\"pengaturan_umum.cetak\",\"pengaturan_akun.lihat\",\"pengaturan_akun.cetak\",\"pengaturan_tutup_buku.lihat\",\"pengaturan_tutup_buku.cetak\",\"pengaturan_log.lihat\",\"pengaturan_log.cetak\",\"pengaturan_pengguna.lihat\",\"pengaturan_peran.lihat\"]',1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('petugas','Petugas','Melakukan input transaksi harian dan mencetak laporan harian tanpa menyetujui atau mengubah peran.','semua','[\"dasbor.lihat\",\"keanggotaan_data.lihat\",\"keanggotaan_data.tambah\",\"keanggotaan_data.cetak\",\"keanggotaan_pendaftaran.lihat\",\"keanggotaan_pendaftaran.tambah\",\"keanggotaan_pendaftaran.cetak\",\"simpanan.lihat\",\"simpanan.tambah\",\"simpanan.cetak\",\"pinjaman_pengajuan.lihat\",\"pinjaman_pengajuan.tambah\",\"pinjaman_pengajuan.cetak\",\"pinjaman.lihat\",\"pinjaman.tambah\",\"pinjaman.cetak\",\"kas_bank.lihat\",\"kas_bank.tambah\",\"kas_bank.cetak\",\"laporan.lihat\",\"laporan.cetak\"]',1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+('super_admin','Super Admin','Hak akses penuh untuk mengelola seluruh menu, pengguna, peran, dan keamanan sistem.','semua','[\"dasbor.lihat\",\"dasbor.tambah\",\"dasbor.ubah\",\"dasbor.batalkan\",\"dasbor.setujui\",\"dasbor.cetak\",\"keanggotaan_data.lihat\",\"keanggotaan_data.tambah\",\"keanggotaan_data.ubah\",\"keanggotaan_data.batalkan\",\"keanggotaan_data.setujui\",\"keanggotaan_data.cetak\",\"keanggotaan_pendaftaran.lihat\",\"keanggotaan_pendaftaran.tambah\",\"keanggotaan_pendaftaran.ubah\",\"keanggotaan_pendaftaran.batalkan\",\"keanggotaan_pendaftaran.setujui\",\"keanggotaan_pendaftaran.cetak\",\"keanggotaan_keluar.lihat\",\"keanggotaan_keluar.tambah\",\"keanggotaan_keluar.ubah\",\"keanggotaan_keluar.batalkan\",\"keanggotaan_keluar.setujui\",\"keanggotaan_keluar.cetak\",\"simpanan.lihat\",\"simpanan.tambah\",\"simpanan.ubah\",\"simpanan.batalkan\",\"simpanan.setujui\",\"simpanan.cetak\",\"pinjaman_pengajuan.lihat\",\"pinjaman_pengajuan.tambah\",\"pinjaman_pengajuan.ubah\",\"pinjaman_pengajuan.batalkan\",\"pinjaman_pengajuan.setujui\",\"pinjaman_pengajuan.cetak\",\"pinjaman.lihat\",\"pinjaman.tambah\",\"pinjaman.ubah\",\"pinjaman.batalkan\",\"pinjaman.setujui\",\"pinjaman.cetak\",\"kas_bank.lihat\",\"kas_bank.tambah\",\"kas_bank.ubah\",\"kas_bank.batalkan\",\"kas_bank.setujui\",\"kas_bank.cetak\",\"shu.lihat\",\"shu.tambah\",\"shu.ubah\",\"shu.batalkan\",\"shu.setujui\",\"shu.cetak\",\"laporan.lihat\",\"laporan.tambah\",\"laporan.ubah\",\"laporan.batalkan\",\"laporan.setujui\",\"laporan.cetak\",\"pengaturan_umum.lihat\",\"pengaturan_umum.tambah\",\"pengaturan_umum.ubah\",\"pengaturan_umum.batalkan\",\"pengaturan_umum.setujui\",\"pengaturan_umum.cetak\",\"pengaturan_akun.lihat\",\"pengaturan_akun.tambah\",\"pengaturan_akun.ubah\",\"pengaturan_akun.batalkan\",\"pengaturan_akun.setujui\",\"pengaturan_akun.cetak\",\"pengaturan_tutup_buku.lihat\",\"pengaturan_tutup_buku.tambah\",\"pengaturan_tutup_buku.ubah\",\"pengaturan_tutup_buku.batalkan\",\"pengaturan_tutup_buku.setujui\",\"pengaturan_tutup_buku.cetak\",\"pengaturan_pengguna.lihat\",\"pengaturan_pengguna.tambah\",\"pengaturan_pengguna.ubah\",\"pengaturan_pengguna.batalkan\",\"pengaturan_pengguna.setujui\",\"pengaturan_pengguna.cetak\",\"pengaturan_peran.lihat\",\"pengaturan_peran.tambah\",\"pengaturan_peran.ubah\",\"pengaturan_peran.batalkan\",\"pengaturan_peran.setujui\",\"pengaturan_peran.cetak\",\"pengaturan_log.lihat\",\"pengaturan_log.tambah\",\"pengaturan_log.ubah\",\"pengaturan_log.batalkan\",\"pengaturan_log.setujui\",\"pengaturan_log.cetak\"]',1,'2027-01-01 07:55:40','2027-01-01 07:55:40');
 
 DROP TABLE IF EXISTS `periode_tutup`;
 CREATE TABLE `periode_tutup` (
@@ -603,11 +616,14 @@ CREATE TABLE `pinjaman` (
   KEY `pinjaman_dibuat_oleh_foreign` (`dibuat_oleh`),
   KEY `pinjaman_diputuskan_oleh_foreign` (`diputuskan_oleh`),
   KEY `pinjaman_status_index` (`status`),
+  KEY `pinjaman_akun_kode_foreign` (`akun_kode`),
+  CONSTRAINT `pinjaman_akun_kode_foreign` FOREIGN KEY (`akun_kode`) REFERENCES `akun` (`kode`) ON UPDATE CASCADE,
   CONSTRAINT `pinjaman_anggota_id_foreign` FOREIGN KEY (`anggota_id`) REFERENCES `anggota` (`id`),
   CONSTRAINT `pinjaman_dibuat_oleh_foreign` FOREIGN KEY (`dibuat_oleh`) REFERENCES `users` (`id`),
   CONSTRAINT `pinjaman_diputuskan_oleh_foreign` FOREIGN KEY (`diputuskan_oleh`) REFERENCES `users` (`id`),
   CONSTRAINT `pinjaman_jurnal_cair_id_foreign` FOREIGN KEY (`jurnal_cair_id`) REFERENCES `jurnal` (`id`),
-  CONSTRAINT `cek_pinjaman` CHECK (`pokok` > 0 and `tenor` > 0 and `sisa_pokok` >= 0)
+  CONSTRAINT `cek_pinjaman` CHECK (`pokok` > 0 and `tenor` > 0 and `sisa_pokok` >= 0),
+  CONSTRAINT `cek_pinjaman_sisa` CHECK (`sisa_pokok` <= `pokok` and `angsuran_dibayar` <= `tenor`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 DROP TABLE IF EXISTS `rekonsiliasi`;
@@ -712,7 +728,8 @@ CREATE TABLE `shu_rincian` (
   KEY `shu_rincian_jurnal_id_foreign` (`jurnal_id`),
   CONSTRAINT `shu_rincian_anggota_id_foreign` FOREIGN KEY (`anggota_id`) REFERENCES `anggota` (`id`),
   CONSTRAINT `shu_rincian_jurnal_id_foreign` FOREIGN KEY (`jurnal_id`) REFERENCES `jurnal` (`id`),
-  CONSTRAINT `shu_rincian_tahun_foreign` FOREIGN KEY (`tahun`) REFERENCES `shu_tahunan` (`tahun`) ON DELETE CASCADE
+  CONSTRAINT `shu_rincian_tahun_foreign` FOREIGN KEY (`tahun`) REFERENCES `shu_tahunan` (`tahun`) ON DELETE CASCADE,
+  CONSTRAINT `cek_shu_rincian` CHECK (`nominal` >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 DROP TABLE IF EXISTS `shu_tahunan`;
@@ -775,6 +792,8 @@ CREATE TABLE `talangan` (
   KEY `talangan_dibuat_oleh_foreign` (`dibuat_oleh`),
   KEY `talangan_diputuskan_oleh_foreign` (`diputuskan_oleh`),
   KEY `talangan_status_index` (`status`),
+  KEY `talangan_akun_kode_foreign` (`akun_kode`),
+  CONSTRAINT `talangan_akun_kode_foreign` FOREIGN KEY (`akun_kode`) REFERENCES `akun` (`kode`) ON UPDATE CASCADE,
   CONSTRAINT `talangan_anggota_id_foreign` FOREIGN KEY (`anggota_id`) REFERENCES `anggota` (`id`),
   CONSTRAINT `talangan_dibuat_oleh_foreign` FOREIGN KEY (`dibuat_oleh`) REFERENCES `users` (`id`),
   CONSTRAINT `talangan_diputuskan_oleh_foreign` FOREIGN KEY (`diputuskan_oleh`) REFERENCES `users` (`id`),
@@ -814,11 +833,14 @@ CREATE TABLE `topup` (
   KEY `topup_dibuat_oleh_foreign` (`dibuat_oleh`),
   KEY `topup_diputuskan_oleh_foreign` (`diputuskan_oleh`),
   KEY `topup_status_index` (`status`),
+  KEY `topup_akun_kode_foreign` (`akun_kode`),
+  CONSTRAINT `topup_akun_kode_foreign` FOREIGN KEY (`akun_kode`) REFERENCES `akun` (`kode`) ON UPDATE CASCADE,
   CONSTRAINT `topup_anggota_id_foreign` FOREIGN KEY (`anggota_id`) REFERENCES `anggota` (`id`),
   CONSTRAINT `topup_dibuat_oleh_foreign` FOREIGN KEY (`dibuat_oleh`) REFERENCES `users` (`id`),
   CONSTRAINT `topup_diputuskan_oleh_foreign` FOREIGN KEY (`diputuskan_oleh`) REFERENCES `users` (`id`),
   CONSTRAINT `topup_pinjaman_baru_id_foreign` FOREIGN KEY (`pinjaman_baru_id`) REFERENCES `pinjaman` (`id`),
-  CONSTRAINT `topup_pinjaman_lama_id_foreign` FOREIGN KEY (`pinjaman_lama_id`) REFERENCES `pinjaman` (`id`)
+  CONSTRAINT `topup_pinjaman_lama_id_foreign` FOREIGN KEY (`pinjaman_lama_id`) REFERENCES `pinjaman` (`id`),
+  CONSTRAINT `cek_topup` CHECK (`pokok` > 0 and `tenor` > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 DROP TABLE IF EXISTS `transaksi_kas`;
@@ -852,7 +874,8 @@ CREATE TABLE `transaksi_kas` (
   CONSTRAINT `transaksi_kas_akun_kredit_foreign` FOREIGN KEY (`akun_kredit`) REFERENCES `akun` (`kode`) ON UPDATE CASCADE,
   CONSTRAINT `transaksi_kas_dibuat_oleh_foreign` FOREIGN KEY (`dibuat_oleh`) REFERENCES `users` (`id`),
   CONSTRAINT `transaksi_kas_diputuskan_oleh_foreign` FOREIGN KEY (`diputuskan_oleh`) REFERENCES `users` (`id`),
-  CONSTRAINT `transaksi_kas_jurnal_id_foreign` FOREIGN KEY (`jurnal_id`) REFERENCES `jurnal` (`id`)
+  CONSTRAINT `transaksi_kas_jurnal_id_foreign` FOREIGN KEY (`jurnal_id`) REFERENCES `jurnal` (`id`),
+  CONSTRAINT `cek_kas` CHECK (`nominal` > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 DROP TABLE IF EXISTS `transaksi_simpanan`;
@@ -880,6 +903,8 @@ CREATE TABLE `transaksi_simpanan` (
   KEY `transaksi_simpanan_jurnal_id_foreign` (`jurnal_id`),
   KEY `transaksi_simpanan_user_id_foreign` (`user_id`),
   KEY `transaksi_simpanan_tanggal_index` (`tanggal`),
+  KEY `transaksi_simpanan_akun_lawan_foreign` (`akun_lawan`),
+  CONSTRAINT `transaksi_simpanan_akun_lawan_foreign` FOREIGN KEY (`akun_lawan`) REFERENCES `akun` (`kode`) ON UPDATE CASCADE,
   CONSTRAINT `transaksi_simpanan_anggota_id_foreign` FOREIGN KEY (`anggota_id`) REFERENCES `anggota` (`id`),
   CONSTRAINT `transaksi_simpanan_jenis_simpanan_id_foreign` FOREIGN KEY (`jenis_simpanan_id`) REFERENCES `jenis_simpanan` (`id`),
   CONSTRAINT `transaksi_simpanan_jurnal_id_foreign` FOREIGN KEY (`jurnal_id`) REFERENCES `jurnal` (`id`),
@@ -902,13 +927,13 @@ CREATE TABLE `unit_kerja` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `unit_kerja` (`id`,`nama`,`urutan`,`keterangan`,`aktif`,`created_at`,`updated_at`) VALUES
-(1,'Markas PMI Kabupaten Banyumas',1,'',1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-(2,'UDD PMI Kabupaten Banyumas',2,'',1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-(3,'Klinik Pratama PMI Banyumas',3,'',1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-(4,'Unit Ambulans dan Posko',4,'',1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-(5,'Pengurus PMI Kabupaten Banyumas',5,'',1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-(6,'Relawan dan Tenaga Harian',6,'',1,'2026-12-31 16:59:18','2026-12-31 16:59:18'),
-(7,'Lainnya',7,'',1,'2026-12-31 16:59:18','2026-12-31 16:59:18');
+(1,'Markas PMI Kabupaten Banyumas',1,'',1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+(2,'UDD PMI Kabupaten Banyumas',2,'',1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+(3,'Klinik Pratama PMI Banyumas',3,'',1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+(4,'Unit Ambulans dan Posko',4,'',1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+(5,'Pengurus PMI Kabupaten Banyumas',5,'',1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+(6,'Relawan dan Tenaga Harian',6,'',1,'2027-01-01 07:55:40','2027-01-01 07:55:40'),
+(7,'Lainnya',7,'',1,'2027-01-01 07:55:40','2027-01-01 07:55:40');
 
 DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (

@@ -1,7 +1,7 @@
 @extends('layout')
 @section('isi')
-<x-judul h="Pengaturan alokasi SHU per tahun" p="Persentase bisa berbeda untuk setiap tahun buku. Total alokasi wajib 100%, dan pembagian modal dengan jasa juga wajib 100%."/>
-@if ($kunci)<p class="awas">SHU tahun {{ $tahun }} sudah disahkan Ketua, jadi pengaturan tahun ini dikunci agar laporan tetap konsisten.</p>@endif
+<x-judul h="Alokasi SHU per tahun" p="Jumlah alokasi harus 100%, begitu juga modal ditambah jasa."/>
+@if ($kunci)<p class="awas">SHU tahun {{ $tahun }} sudah disahkan Ketua, jadi pengaturannya tidak bisa diubah lagi.</p>@endif
 <div class="kotak">
     <form class="saring" method="get"><label>Tahun buku<input type="number" name="tahun" min="2000" max="{{ date('Y') + 1 }}" value="{{ $tahun }}" data-kirim></label></form>
     <form method="post" action="/shu/pengaturan" class="borang" x-data="formulir" @submit.prevent="simpan($event)"><div class="grid gap-6" x-data="{ n: @js(array_map(fn ($v) => (string) (float) $v, $persen)), jumlah(...k) { return Math.round(k.reduce((s, x) => s + (parseFloat(this.n[x]) || 0), 0) * 10000) / 10000 } }">@csrf<input type="hidden" name="tahun" value="{{ $tahun }}">

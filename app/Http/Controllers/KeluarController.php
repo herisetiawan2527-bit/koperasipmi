@@ -9,6 +9,7 @@ use App\Models\JenisSimpanan;
 use App\Services\Buku;
 use App\Services\KasService;
 use App\Services\KeluarService;
+use App\Services\ShuService;
 use App\Services\SimpananService;
 use App\Support\Ditolak;
 use App\Support\Isian;
@@ -72,7 +73,9 @@ class KeluarController extends Controller
         $t = $buku->tanggal($r->input('tanggal'), $a->tanggal_masuk, 'tanggal masuk');
         $this->s->periksa($a, $t);
 
-        return ['baris' => self::ringkas($this->s->hitung($a, $t, angka($r->input('lain')), (string) $r->input('lain_ket')))];
+        $utang = app(ShuService::class)->belumDibayar($a->id)->map(fn ($n, $tahun) => "SHU $tahun ".rp($n))->join(', ');
+
+        return ['baris' => self::ringkas($this->s->hitung($a, $t, angka($r->input('lain')), (string) $r->input('lain_ket'))), 'awas' => $utang ? "$utang sudah disahkan tetapi belum dibayar, dan tidak termasuk hitungan ini. Bayarkan lewat menu Pembayaran SHU." : ''];
     }
 
     public function ajukan(Request $r)

@@ -16,9 +16,9 @@ class KasController extends Controller
 {
     /** Tiga halaman kas memakai susunan yang sama. Isi: judul, penjelasan, jenis transaksi yang ditampilkan. */
     private const HALAMAN = [
-        'penerimaan' => ['Penerimaan kas dan bank lainnya', 'Catat pendapatan lain dan penerimaan kas atau bank di luar simpanan dan pinjaman.', ['penerimaan']],
-        'pengeluaran' => ['Pengeluaran operasional', 'Pengeluaran beban diajukan Bendahara atau Petugas, lalu dibukukan setelah disetujui Ketua.', ['pengeluaran']],
-        'setor-tarik' => ['Setor/tarik bank, bunga, dan pajak', 'Catat mutasi antara kas dan bank, bunga bank yang diterima, serta pajak dan biaya bank.', ['setor_bank', 'tarik_bank', 'bunga_bank', 'pajak_bank']],
+        'penerimaan' => ['Penerimaan kas dan bank', 'Untuk penerimaan di luar simpanan dan pinjaman.', ['penerimaan']],
+        'pengeluaran' => ['Pengeluaran operasional', 'Baru dibukukan setelah disetujui Ketua.', ['pengeluaran']],
+        'setor-tarik' => ['Setor/tarik bank, bunga, dan pajak', null, ['setor_bank', 'tarik_bank', 'bunga_bank', 'pajak_bank']],
     ];
 
     private const MUTASI = [

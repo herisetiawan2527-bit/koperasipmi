@@ -2,7 +2,7 @@
 @section('isi')
 @php($u = auth()->user())
 @php($bayar = $u->boleh('pinjaman.tambah') || $u->boleh('pinjaman.ubah'))
-<x-judul h="Angsuran pinjaman" p="Catat angsuran satuan atau massal lewat potong gaji. Setiap pembayaran otomatis menjurnal kas atau bank, piutang anggota, dan pendapatan jasa."/>
+<x-judul h="Angsuran pinjaman"/>
 <x-tab :kini="$tab" :isi="['satuan' => 'Satuan ('.$jalan->count().')', 'massal' => 'Potong gaji massal', 'riwayat' => 'Riwayat ('.$banyak.')']"/>
 <div class="kotak">
 @if ($tab === 'satuan')

@@ -2,7 +2,7 @@
 @section('isi')
 @php($boleh = auth()->user()->boleh('pengaturan_umum.ubah'))
 @php($label = ['Baris 1 (nama koperasi)', 'Baris 2 (nama koperasi lanjutan)', 'Baris 3 (telepon, email)', 'Baris 4 (alamat)'])
-<x-judul h="Kop surat dan logo" p="Teks kop selalu berada tepat di tengah area cetak, dengan ruang selebar logo di sisi kiri dan kanan agar tidak tertimpa."/>
+<x-judul h="Kop surat dan logo"/>
 <form method="post" action="/pengaturan/kop-logo" enctype="multipart/form-data" x-data="formulir" @submit.prevent="simpan($event)">@csrf
 <div x-data="kop(@js(['baris' => array_map(fn ($b) => ['teks' => $b[0], 'huruf' => $b[1], 'ukuran' => $b[2], 'tebal' => (bool) $b[3]], $kop['baris']), 'garis' => $kop['garis'], 'lebar' => $kop['lebar_logo'], 'posisi' => $kop['posisi_logo']]), @js($logo))">
     <section class="kotak"><h2>Pratinjau kop</h2>
@@ -21,7 +21,7 @@
             <label for="k-garis">Garis bawah kop<select id="k-garis" name="garis" x-model="garis"><option value="ganda">Ganda</option><option value="tunggal">Tunggal</option><option value="tanpa">Tanpa garis</option></select></label>
             <label for="k-lebar">Lebar logo (40 sampai 200 px)<input id="k-lebar" type="number" min="40" max="200" name="lebar_logo" x-model="lebar" required></label>
             <label for="k-posisi">Posisi vertikal logo<select id="k-posisi" name="posisi_logo" x-model="posisi"><option value="atas">Atas</option><option value="tengah">Tengah</option><option value="bawah">Bawah</option></select></label>
-            <p class="kabar">Kop tampil di halaman pertama saja. Halaman berikutnya memakai catatan kaki dengan tanggal, jam cetak, dan nomor halaman.</p>
+            <p class="kabar">Kop hanya dicetak di halaman pertama.</p>
             <label for="k-logo">Unggah atau ganti logo<input id="k-logo" type="file" name="logo" accept=".png,.jpg,.jpeg,.svg" @change="pilihLogo($event)"><small>PNG, JPG, atau SVG, paling besar 2 MB.</small></label>
             <input type="hidden" name="hapus_logo" :value="hapus ? 1 : 0"><button type="button" class="btn garis mini justify-self-start" x-show="logo" @click="logo = null; hapus = true; document.getElementById('k-logo').value = ''">Hapus logo</button>
         </div></div>

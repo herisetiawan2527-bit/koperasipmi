@@ -18,6 +18,7 @@ use App\Services\ResetService;
 use App\Services\SimpananService;
 use App\Services\TunggakanService;
 use App\Support\KodeAkun;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -33,11 +34,15 @@ class BerandaController extends Controller
         $tahun = (int) substr($kini, 0, 4);
         $akun = $laporan->saldoAkun(null, $kini);
         $saldo = fn (string ...$kode) => (int) $akun->only($kode)->sum('saldo');
+        // Grafik memuat 12 bulan terakhir, supaya tidak kosong di awal tahun.
+        $awal = Carbon::parse($kini)->startOfMonth()->subMonths(11);
+        $deret = array_map(fn ($i) => $awal->copy()->addMonths($i)->format('Y-m'), range(0, 11));
         $bulan = DB::table('jurnal_baris as b')->join('jurnal as j', 'j.id', '=', 'b.jurnal_id')->join('akun as a', 'a.kode', '=', 'b.akun_kode')
-            ->whereBetween('j.tanggal', ["$tahun-01-01", $kini])->where('j.sumber', '<>', 'pengesahan_shu')->whereIn('a.kelompok', ['pendapatan', 'beban'])->groupByRaw('MONTH(j.tanggal), a.kelompok')
-            ->selectRaw('MONTH(j.tanggal) as m, a.kelompok, SUM(b.kredit - b.debit) as n')->get();
-        $seri = fn ($k, $arah) => array_map(fn ($m) => $arah * (int) ($bulan->first(fn ($x) => (int) $x->m === $m && $x->kelompok === $k)->n ?? 0), range(1, 12));
+            ->whereBetween('j.tanggal', [$awal->toDateString(), $kini])->where('j.sumber', '<>', 'pengesahan_shu')->whereIn('a.kelompok', ['pendapatan', 'beban'])->groupByRaw("DATE_FORMAT(j.tanggal, '%Y-%m'), a.kelompok")
+            ->selectRaw("DATE_FORMAT(j.tanggal, '%Y-%m') as m, a.kelompok, SUM(b.kredit - b.debit) as n")->get();
+        $seri = fn ($k, $arah) => array_map(fn ($m) => $arah * (int) ($bulan->first(fn ($x) => $x->m === $m && $x->kelompok === $k)->n ?? 0), $deret);
         [$pendapatan, $beban] = [$seri('pendapatan', 1), $seri('beban', -1)];
+        $setahun = fn ($k, $arah) => $arah * (int) $bulan->filter(fn ($x) => $x->kelompok === $k && str_starts_with($x->m, (string) $tahun))->sum('n');
         $jenis = JenisSimpanan::get();
         $tunggak = $tunggakan->aturan()->flatMap(fn ($j) => $tunggakan->hitung($j, substr($kini, 0, 7))->filter(fn ($t) => $t['total'] > 0));
         $lewat = Talangan::where('status', 'Berjalan')->where('jatuh_tempo', '<', $kini)->get();
@@ -51,10 +56,10 @@ class BerandaController extends Controller
 
         return view('dasbor', [
             'tahun' => $tahun, 'saldo' => ['kas' => $saldo(KodeAkun::KAS), 'bank' => $saldo(KodeAkun::BANK), 'piutang' => $saldo(KodeAkun::PIUTANG, KodeAkun::PIUTANG_TALANGAN), 'simpanan' => $saldo(...$jenis->where('kategori', 'ekuitas')->pluck('akun_kode')), 'tabungan' => $saldo(...$jenis->where('kategori', 'kewajiban')->pluck('akun_kode'))],
-            'pendapatan' => array_sum($pendapatan), 'beban' => array_sum($beban), 'menunggu' => $menunggu, 'anggota' => $anggota, 'jurnal' => $jurnal, 'masalah' => $pemeriksa->periksa(),
-            'tunggak' => ['total' => $tunggak->sum('total'), 'orang' => $tunggak->pluck('anggota.id')->unique()->count(), 'nama' => $tunggakan->aturan()->pluck('nama')->join(', ') ?: 'Simpanan bulanan', 'pinjaman' => Pinjaman::where('status', 'Berjalan')->whereHas('tunggakan')->count()],
+            'shu' => $setahun('pendapatan', 1) - $setahun('beban', -1), 'menunggu' => $menunggu, 'anggota' => $anggota, 'jurnal' => $jurnal, 'masalah' => $pemeriksa->periksa(),
+            'tunggak' => ['total' => $tunggak->sum('total'), 'orang' => $tunggak->pluck('anggota.id')->unique()->count(), 'pinjaman' => Pinjaman::where('status', 'Berjalan')->whereHas('tunggakan')->count()],
             'lewat' => ['total' => (int) $lewat->sum(fn ($t) => $t->nominal - $t->pokok_dibayar), 'n' => $lewat->count()],
-            'grafik' => ['label' => array_map(fn ($m) => tgl("$tahun-".str_pad($m, 2, '0', STR_PAD_LEFT).'-01', 'M'), range(1, 12)), 'seri' => [['Pendapatan', $pendapatan], ['Beban', $beban]]],
+            'grafik' => ['label' => array_map(fn ($m) => tgl("$m-01", 'M y'), $deret), 'seri' => [['Pendapatan', $pendapatan], ['Beban', $beban]]],
             'ringkas' => $r->user()->boleh('pinjaman.lihat') ? $this->ringkas($r, $kini) : null, 'orang' => Anggota::orderBy('nama')->pluck('nama', 'id'),
             'contoh' => $r->user()->superAdmin() ? $reset->banyakContoh() : 0, 'kosong' => $r->user()->superAdmin() && ! Anggota::exists() && ! $jurnal->debit, 'daftarTunggu' => $r->user()->boleh('pengaturan_pengguna.ubah') ? User::where(['menunggu' => true, 'aktif' => true])->count() : 0,
         ]);
@@ -64,7 +69,7 @@ class BerandaController extends Controller
     private function ringkas(Request $r, string $kini): array
     {
         $waktu = in_array($r->input('waktu'), ['hari_ini', 'bulan_ini', 'tahun_ini', 'rentang'], true) ? $r->input('waktu') : 'semua';
-        $sah = fn ($t) => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $t) ? $t : null;
+        $sah = fn ($t) => preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', (string) $t, $m) && checkdate((int) $m[2], (int) $m[3], (int) $m[1]) ? $t : null;
         [$dari, $sampai] = match ($waktu) {
             'hari_ini' => [$kini, $kini], 'bulan_ini' => [substr($kini, 0, 7).'-01', $kini], 'tahun_ini' => [substr($kini, 0, 4).'-01-01', $kini],
             'rentang' => [$sah($r->input('dari')) ?? substr($kini, 0, 7).'-01', $sah($r->input('sampai')) ?? $kini], default => ['1900-01-01', '9999-12-31'],

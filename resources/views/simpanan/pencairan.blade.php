@@ -1,7 +1,7 @@
 @extends('layout')
 @section('isi')
 @php($u = auth()->user())
-<x-judul h="Pencairan tabungan" p="Hanya untuk tabungan, bukan simpanan pokok dan wajib. Pencairan bukan beban, saldo anggota tidak boleh minus, dan perlu persetujuan Ketua."/>
+<x-judul h="Pencairan tabungan" p="Hanya untuk tabungan. Simpanan pokok dan wajib dikembalikan saat anggota keluar."/>
 <x-tab :kini="$tab" :isi="[...($u->boleh('simpanan.tambah') ? ['ajukan' => 'Ajukan pencairan'] : []), 'daftar' => 'Daftar pengajuan ('.($menunggu ? $menunggu.' menunggu' : $banyak).')']"/>
 @if ($tab === 'ajukan')
 <div class="kotak">

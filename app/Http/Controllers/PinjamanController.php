@@ -168,7 +168,7 @@ class PinjamanController extends Controller
     {
         $j = $pinjaman->berikutnya ?? abort(404);
 
-        return $this->jendela(['judul' => 'Konfirmasi pembayaran angsuran', 'teks' => 'Pastikan nominal dan akun penerimaan sudah benar.', 'tombol' => 'Konfirmasi bayar', 'pratinjau' => true, 'ringkas' => [
+        return $this->jendela(['judul' => 'Konfirmasi pembayaran angsuran', 'tombol' => 'Konfirmasi bayar', 'pratinjau' => true, 'ringkas' => [
             ['Anggota', "{$pinjaman->anggota->nama} ({$pinjaman->anggota->nomor})"], ['Angsuran', "Ke-{$j->ke} dari {$pinjaman->tenor}, jatuh tempo ".tgl($j->jatuh_tempo)], ['Pokok angsuran', rp($j->pokok)], ['Jasa pinjaman', rp($j->jasa)], ['Total dibayar', rp($j->pokok + $j->jasa), 1],
         ], 'isian' => [Isian::sembunyi('ke', $j->ke), Isian::tanggal('tanggal', 'Tanggal pembayaran'), Isian::kas('Masuk ke akun'), Isian::teks('keterangan', 'Keterangan', wajib: false)]]);
     }

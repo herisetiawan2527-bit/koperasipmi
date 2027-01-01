@@ -1,7 +1,7 @@
 @extends('layout')
 @section('isi')
 @php($q = http_build_query($f))
-<x-judul :h="App\Services\LaporanService::KEUANGAN[$jenis]" :p="($l['sub'] ?? '').', dihitung langsung dari jurnal sesuai SAK Entitas Privat dan Permenkop UKM 2/2024.'">
+<x-judul :h="App\Services\LaporanService::KEUANGAN[$jenis]" :p="($l['sub'] ?? '')">
     @if ($l)<a class="btn garis" href="/laporan/{{ $jenis }}/xlsx?{{ $q }}"><x-ikon n="unduh"/>Ekspor Excel</a>@can('laporan.cetak')<a class="btn" href="/cetak/{{ $jenis }}?{{ $q }}"><x-ikon n="cetak"/>Cetak / PDF</a>@endcan @endif
 </x-judul>
 <div class="kotak">

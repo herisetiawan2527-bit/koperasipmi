@@ -1,12 +1,13 @@
 @extends('kerangka')
 @section('judul', 'Menunggu persetujuan')
 @section('kerangka')
-<div class="masuk"><header><div class="merek"><img src="/logo.png" alt=""><div>Koperasi PMI<small>Kabupaten Banyumas</small></div></div></header>
-<div class="isi !grid-cols-1"><div class="max-w-[520px]">
+<div class="masuk"><div>
+    <div class="merek"><img src="/logo.png" alt=""><div>Koperasi PMI<small>Kabupaten Banyumas</small></div></div>
     <h1>Akun menunggu persetujuan</h1>
-    <p>Pendaftaran Anda sudah diterima. Demi keamanan data, Anda belum bisa melihat data koperasi sebelum Super Admin menyetujui dan memberi peran.</p>
-    <div class="kotak"><x-rinci :baris="[['Nama akun', $u->name], ['Email', $u->email ?? '-'], ['Status akses', 'Menunggu persetujuan']]"/>
-        <div class="aksi mt-4"><a class="btn" href="/menunggu">Periksa status</a><form method="post" action="/keluar-akun">@csrf<button class="btn garis">Keluar</button></form></div></div>
-</div></div>
-<footer>Koperasi PMI Kabupaten Banyumas. Zona waktu Asia/Jakarta.</footer></div>
+    <p>Pendaftaran sudah kami terima. Akun bisa dipakai setelah disetujui pengurus.</p>
+    <x-rinci :baris="[['Nama', $u->name], ['Email', $u->email ?? '-']]"/>
+    <div class="aksi mt-6"><a class="btn" href="/menunggu">Periksa lagi</a><form method="post" action="/keluar-akun">@csrf<button class="btn garis">Keluar</button></form></div>
+</div>
+@include('alamat')
+</div>
 @endsection

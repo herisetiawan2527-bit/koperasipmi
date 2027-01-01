@@ -38,23 +38,26 @@ class PinjamanService
 
     private function buat(Anggota $a, int $pokok, int $tenor, string $tanggal, string $akun, ?string $keperluan, array $tambahan = []): Pinjaman
     {
-        $jasa = $this->aturan->get('jasa_pinjaman');
-        $h = Hitung::angsuran($pokok, $tenor, $jasa, (int) $this->aturan->get('bulat_pokok'));
+        // Koreksi pinjaman lama membawa jasa dan pembulatannya sendiri, supaya tidak ikut aturan yang berubah kemudian.
+        $jasa = $tambahan['jasa_persen'] ?? $this->aturan->get('jasa_pinjaman');
+        $bulat = (int) ($tambahan['bulat'] ?? $this->aturan->get('bulat_pokok'));
+        $h = Hitung::angsuran($pokok, $tenor, $jasa, $bulat);
 
         return Pinjaman::create([
-            'nomor' => $this->buku->nomor('PJM', $tanggal), 'anggota_id' => $a->id, 'pokok' => $pokok, 'tenor' => $tenor, 'jasa_persen' => $jasa, 'bulat' => $this->aturan->get('bulat_pokok'),
+            'nomor' => $this->buku->nomor('PJM', $tanggal), 'anggota_id' => $a->id, 'pokok' => $pokok, 'tenor' => $tenor, 'jasa_persen' => $jasa, 'bulat' => $bulat,
             'pokok_bulanan' => $h['pokok_bulanan'], 'jasa_bulanan' => $h['jasa_bulanan'], 'sisa_pokok' => $pokok, 'tanggal_ajukan' => $tanggal,
             'akun_kode' => $akun, 'keperluan' => mb_substr((string) $keperluan, 0, 300), 'dibuat_oleh' => $this->buku->pelaku()->id, ...$tambahan,
         ]);
     }
 
-    public function ajukan(int $anggotaId, int $pokok, int $tenor, ?string $tanggal, ?string $akun, ?string $keperluan): Pinjaman
+    /** @param array{jasa_persen?:float,bulat?:int} $ketentuan ketentuan asal, hanya untuk koreksi */
+    public function ajukan(int $anggotaId, int $pokok, int $tenor, ?string $tanggal, ?string $akun, ?string $keperluan, array $ketentuan = []): Pinjaman
     {
-        return $this->buku->transaksi(function () use ($anggotaId, $pokok, $tenor, $tanggal, $akun, $keperluan) {
+        return $this->buku->transaksi(function () use ($anggotaId, $pokok, $tenor, $tanggal, $akun, $keperluan, $ketentuan) {
             $a = $this->peminjam($anggotaId);
             $this->periksaPokokTenor($pokok, $tenor);
             Ditolak::bila($a->pinjaman()->whereIn('status', self::TERBUKA)->exists(), "{$a->nama} masih punya pinjaman. Gunakan top up untuk menambah pinjaman.");
-            $p = $this->buat($a, $pokok, $tenor, $this->buku->tanggal($tanggal, $a->tanggal_masuk, 'tanggal masuk'), $this->buku->akunKas($akun), $keperluan);
+            $p = $this->buat($a, $pokok, $tenor, $this->buku->tanggal($tanggal, $a->tanggal_masuk, 'tanggal masuk'), $this->buku->akunKas($akun), $keperluan, $ketentuan);
             $this->buku->catat('pinjaman', "Mengajukan pinjaman {$p->nomor} {$a->nama} ".rp($pokok)." selama $tenor bulan.");
 
             return $p;
@@ -136,6 +139,8 @@ class PinjamanService
                 Ditolak::bila($p->status !== 'Berjalan', "Pinjaman {$p->nomor} sudah {$p->status}.");
                 $this->buku->anggotaAktif($p->anggota_id);
                 Ditolak::bila($tanggal < $p->tanggal_cair, "Tanggal bayar sebelum pinjaman {$p->nomor} cair.");
+                $akhir = $p->pembayaran()->whereNull('membalik_id')->whereDoesntHave('pembalik')->max('tanggal');
+                Ditolak::bila($akhir && $tanggal < $akhir, "Angsuran {$p->anggota->nama} sebelumnya dibayar ".tgl($akhir).'. Pakai tanggal itu atau sesudahnya.');
                 $j = $p->jadwal()->where('status', 'belum')->first();
                 Ditolak::bila(! $j || $j->ke !== (int) $ke, "Angsuran {$p->anggota->nama} harus dibayar urut. Berikutnya angsuran ke-".($j->ke ?? '-').'.');
                 $jurnal = $this->buku->jurnal($tanggal, 'angsuran', "Angsuran ke-{$j->ke} {$p->nomor}, {$p->anggota->nama}", [[$akun, $j->pokok + $j->jasa, 0], [KodeAkun::PIUTANG, 0, $j->pokok], [KodeAkun::JASA, 0, $j->jasa]]);
@@ -290,9 +295,9 @@ class PinjamanService
     }
 
     /** Persetujuan melunasi pinjaman lama dan mencairkan pinjaman baru sekaligus. Gagal satu langkah berarti batal semua. */
-    public function putuskanTopup(int $id, bool $setuju, ?string $alasan = null, ?string $tanggalSetuju = null, ?string $tanggalCair = null, ?string $akun = null): void
+    public function putuskanTopup(int $id, bool $setuju, ?string $alasan = null, ?string $tanggalSetuju = null, ?string $tanggalCair = null, ?string $akun = null, array $ketentuan = []): void
     {
-        $this->buku->transaksi(function () use ($id, $setuju, $alasan, $tanggalSetuju, $tanggalCair, $akun) {
+        $this->buku->transaksi(function () use ($id, $setuju, $alasan, $tanggalSetuju, $tanggalCair, $akun, $ketentuan) {
             $t = Topup::findOrFail($id);
             Ditolak::bila(! in_array($t->status, ['Diajukan', 'Diperiksa'], true), $t->status === 'Draf' ? 'Draf ini belum diajukan.' : "Top up ini sudah {$t->status}.");
             $this->buku->pastikanBukanPengaju($t->dibuat_oleh);
@@ -315,7 +320,7 @@ class PinjamanService
             ]);
             $this->tutup($lama, 'topup', $h['jasa'], $tanggal, null, $jurnal->id);
             $baru = $this->buat($a, $t->pokok, $t->tenor, $tanggal, $akun, $t->keperluan ?: "Top up {$lama->nomor}", [
-                'status' => 'Berjalan', 'tanggal_ajukan' => $t->tanggal_ajukan, 'tanggal_setuju' => $tanggalSetuju, 'tanggal_cair' => $tanggal, 'jurnal_cair_id' => $jurnal->id, 'dibuat_oleh' => $t->dibuat_oleh, 'diputuskan_oleh' => $oleh,
+                'status' => 'Berjalan', 'tanggal_ajukan' => $t->tanggal_ajukan, 'tanggal_setuju' => $tanggalSetuju, 'tanggal_cair' => $tanggal, 'jurnal_cair_id' => $jurnal->id, 'dibuat_oleh' => $t->dibuat_oleh, 'diputuskan_oleh' => $oleh, ...$ketentuan,
             ]);
             $this->susunJadwal($baru);
             $t->update([

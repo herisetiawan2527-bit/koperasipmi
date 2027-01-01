@@ -56,8 +56,8 @@ class PenggunaController extends Controller
 
     public function formTambah()
     {
-        return $this->jendela(['judul' => 'Tambah pengguna baru', 'teks' => 'Cukup username dan password, tanpa perlu email. Password disimpan dalam bentuk terenkripsi.', 'tombol' => 'Buat pengguna', 'isian' => [
-            $this->pilihAnggota(null, 'Pilih dari data anggota, boleh kosong'), Isian::teks('name', 'Nama lengkap pengguna', contoh: 'Terisi otomatis dari anggota'),
+        return $this->jendela(['judul' => 'Tambah pengguna baru', 'teks' => 'Email tidak wajib.', 'tombol' => 'Buat pengguna', 'isian' => [
+            $this->pilihAnggota(null, 'Pilih dari data anggota, boleh kosong'), Isian::teks('name', 'Nama lengkap pengguna', contoh: 'Terisi dari data anggota'),
             Isian::teks('username', 'Nama pengguna (username)', ket: '3 sampai 32 karakter: huruf kecil, angka, titik, garis bawah, atau strip.', contoh: 'contoh: budi.santoso'),
             Isian::teks('password', 'Password masuk', ket: 'Paling sedikit 8 karakter.', jenis: 'password'),
             Isian::pilih('peran_id', 'Peran akses', $this->peranPilihan(), null, 'Pilih peran'), Isian::pilih('status', 'Status', array_slice(self::STATUS, 1), 'aktif'),

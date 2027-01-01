@@ -1,7 +1,7 @@
 @extends('layout')
 @section('isi')
 @php($q = http_build_query($f))
-<x-judul h="Laporan pendukung" p="Pilih laporan rinci, ekspor ke Excel, atau buka pratinjau cetak dan unduh PDF.">
+<x-judul h="Laporan pendukung">
     @if ($l)<a class="btn garis" href="/laporan/{{ $jenis }}/xlsx?{{ $q }}"><x-ikon n="unduh"/>Ekspor Excel</a>@can('laporan.cetak')<a class="btn" href="/cetak/{{ $jenis }}?{{ $q }}"><x-ikon n="cetak"/>Cetak / PDF</a>@endcan @endif
 </x-judul>
 <nav class="tab lipat" aria-label="Pilihan laporan">@foreach (App\Services\LaporanService::PENDUKUNG as $k => [$n])<a href="/laporan/{{ $k === 'daftar-jurnal' ? $k : "pendukung/$k" }}?{{ http_build_query(array_intersect_key($f, array_flip(['mode', 'bulan', 'tahun', 'dari', 'sampai']))) }}" @if ($k === $jenis) aria-current="page" @endif>{{ $n }}</a>@endforeach</nav>

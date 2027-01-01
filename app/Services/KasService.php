@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Akun;
 use App\Models\JenisSimpanan;
 use App\Models\Jurnal;
+use App\Models\Pencairan;
 use App\Models\Rekonsiliasi;
 use App\Models\TransaksiKas;
 use App\Support\Ditolak;
@@ -186,6 +187,7 @@ class KasService
             Ditolak::bila($periode >= substr(hari_ini(), 0, 7), 'Hanya bulan yang sudah lewat yang bisa ditutup.');
             Ditolak::bila(DB::table('periode_tutup')->where('periode', $periode)->exists(), 'Periode itu sudah ditutup.');
             Ditolak::bila(TransaksiKas::where('status', 'Diajukan')->where('tanggal', 'like', "$periode%")->exists(), 'Masih ada transaksi kas di bulan itu yang menunggu keputusan.');
+            Ditolak::bila(Pencairan::where('status', 'Diajukan')->where('tanggal', 'like', "$periode%")->exists(), 'Masih ada pencairan tabungan di bulan itu yang menunggu keputusan.');
             DB::table('periode_tutup')->insert(['periode' => $periode, 'catatan' => mb_substr((string) $catatan, 0, 300), 'user_id' => $this->buku->pelaku()->id, 'created_at' => now(), 'updated_at' => now()]);
             $this->buku->catat('kas', "Menutup buku $periode.");
         });

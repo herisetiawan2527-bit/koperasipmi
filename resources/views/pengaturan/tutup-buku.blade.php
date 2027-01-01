@@ -1,7 +1,7 @@
 @extends('layout')
 @section('isi')
 @php($u = auth()->user())
-<x-judul h="Tutup buku bulanan" p="Bulan yang sudah ditutup terkunci dan tidak dapat menerima transaksi atau jurnal baru. Koreksi setelah tutup buku dicatat sebagai jurnal balik di bulan berjalan yang masih terbuka."/>
+<x-judul h="Tutup buku bulanan" p="Bulan yang sudah ditutup tidak bisa diisi lagi. Koreksinya dicatat di bulan berjalan."/>
 <div class="kotak"><form class="saring" method="get"><label>Pilih bulan yang akan ditutup<input type="month" name="bulan" max="{{ now()->startOfMonth()->subMonth()->format('Y-m') }}" value="{{ $bulan }}" data-kirim></label>
     @can('pengaturan_tutup_buku.tambah')@if ($sudah)<button type="button" class="btn" disabled>Sudah ditutup</button>@else<button type="button" class="btn" data-jendela="/pengaturan/tutup-buku/{{ $bulan }}/tutup"><x-ikon n="kunci"/>Tutup buku {{ tgl("$bulan-01", 'F Y') }}</button>@endif @endcan</form>
     <x-kpi :isi="[['Jumlah jurnal periode ini', number_format($kini->n ?? 0, 0, ',', '.')], ['Total debit', rp($kini->total ?? 0)], ['Total kredit', rp($kini->total ?? 0)]]"/></div>
