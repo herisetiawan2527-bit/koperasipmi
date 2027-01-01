@@ -473,7 +473,7 @@ class LaporanService
             }
         }
 
-        return ['judul' => 'Laporan Umur Tunggakan Pinjaman', 'sub' => 'Per tanggal acuan '.tgl($r->sampai, 'j F Y'), 'kolom' => $kolom, 'bobot' => [1.5, 2.1, 1, 1.3, 0.9, 1.2, 1.3], 'baris' => [...($baris ?: $this->kosong($kolom, 'Tidak ada pinjaman berjalan')), ['_' => 'total', '', '', '', '', '', 'TOTAL PIUTANG', array_sum($kelompok)]]];
+        return ['judul' => 'Laporan Umur Tunggakan Pinjaman', 'sub' => 'Per tanggal acuan '.tgl($r->sampai, 'j F Y'), 'kolom' => $kolom, 'bobot' => [1.75, 1.9, 1, 1.25, 0.9, 1.25, 1.4], 'baris' => [...($baris ?: $this->kosong($kolom, 'Tidak ada pinjaman berjalan')), ['_' => 'total', '', '', '', '', '', 'TOTAL PIUTANG', array_sum($kelompok)]]];
     }
 
     private function masukKeluar(Rentang $r): array

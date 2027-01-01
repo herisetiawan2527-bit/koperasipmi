@@ -23,9 +23,9 @@
     </div>
 </div>
 <div class="kotak jarak"><h2>Riwayat keputusan dan pinjaman</h2>
-    <x-tabel :kolom="['Nomor', 'Anggota', 'Tgl. pengajuan', 'Tgl. persetujuan', 'Tgl. cair', '>Pokok awal', 'Progres', 'Status', '>Aksi']" :isi="$riwayat" kosong="Belum ada riwayat pinjaman yang diproses.">
+    <x-tabel :kolom="['Nomor', 'Anggota', 'Tgl. persetujuan', 'Tgl. cair', '>Pokok awal', 'Progres', 'Status', '>Aksi']" :isi="$riwayat" kosong="Belum ada riwayat pinjaman yang diproses.">
     @foreach ($riwayat as $p)
-        <tr><td><b>{{ $p->nomor }}</b></td><td>{{ $p->anggota->nama }}</td><td>{{ tgl($p->tanggal_ajukan) }}</td><td>{{ tgl($p->tanggal_setuju) }}</td><td>{{ tgl($p->tanggal_cair) }}</td><td class="kanan angka">{{ rp($p->pokok) }}</td><td>{{ $p->angsuran_dibayar }} / {{ $p->tenor }} bln</td><td><x-cap :s="$p->cara_lunas === 'topup' ? 'Lunas karena top up' : $p->status" :warna="$p->cara_lunas ? 'ok' : null"/>@if ($p->alasan_tolak)<small>{{ $p->alasan_tolak }}</small>@endif</td>
+        <tr><td><b>{{ $p->nomor }}</b><small>Diajukan {{ tgl($p->tanggal_ajukan) }}</small></td><td>{{ $p->anggota->nama }}</td><td>{{ tgl($p->tanggal_setuju) }}</td><td>{{ tgl($p->tanggal_cair) }}</td><td class="kanan angka">{{ rp($p->pokok) }}</td><td>{{ $p->angsuran_dibayar }} / {{ $p->tenor }} bln</td><td><x-cap :s="$p->cara_lunas === 'topup' ? 'Lunas, top up' : $p->status" :warna="$p->cara_lunas ? 'ok' : null"/>@if ($p->alasan_tolak)<small>{{ $p->alasan_tolak }}</small>@endif</td>
         <td><div class="sel"><x-jurnal :id="$p->jurnal_cair_id"/>@if ($p->status === 'Berjalan' && ! $p->angsuran_dibayar && $u->boleh('pinjaman.batalkan'))<button type="button" class="btn garis mini" data-jendela="/pinjaman/{{ $p->id }}/batal">Batalkan</button>@endif<x-koreksi jenis="pinjaman" :id="$p->id" :ubah="$p->status === 'Berjalan'"/></div></td></tr>
     @endforeach
     </x-tabel>{{ $riwayat->links() }}</div>

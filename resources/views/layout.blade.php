@@ -11,7 +11,7 @@
     <div class="badan">
         <div class="atas">
             <button type="button" class="tombol-menu" @click="laci = true" aria-label="Buka menu"><x-ikon n="menu"/></button>
-            <div class="jejak">{{ $judulGrup ? "$judulGrup / $judulAnak" : 'Dasbor' }}</div>
+            <div class="jejak">@if ($judulGrup){{ $judulGrup }} / <b>{{ $judulAnak }}</b>@else<b>Dasbor</b>@endif</div>
             <div class="hari">{{ tgl(hari_ini(), 'l, j F Y') }}</div>
         </div>
         <main>@yield('isi')</main>

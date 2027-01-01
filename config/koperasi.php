@@ -31,17 +31,17 @@ return [
     // Kop surat empat baris. Setiap baris: [teks, huruf, ukuran, tebal].
     'kop' => [
         'baris' => [
-            [env('KOP_BARIS_1', 'KOPERASI USAHA BERSAMA'), 'Montserrat', 13, true],
-            [env('KOP_BARIS_2', 'PMI KABUPATEN BANYUMAS'), 'Montserrat', 12, true],
-            [env('KOP_BARIS_3', 'Telp./Fax (0281) 636303'), 'Arial', 9, false],
-            [env('KOP_BARIS_4', 'Jl. Adyaksa No. 8, Purwokerto 53116'), 'Arial', 9, false],
+            [env('KOP_BARIS_1', 'KOPERASI USAHA BERSAMA'), 'Montserrat', 15, true],
+            [env('KOP_BARIS_2', 'PMI KABUPATEN BANYUMAS'), 'Montserrat', 13, true],
+            [env('KOP_BARIS_3', 'Telp./Fax (0281) 636303'), 'Open Sans', 10, false],
+            [env('KOP_BARIS_4', 'Jl. Adyaksa No. 8, Purwokerto 53116'), 'Open Sans', 10, false],
         ],
         'garis' => 'ganda',
         'logo' => null,
         'lebar_logo' => 80,
         'posisi_logo' => 'tengah',
     ],
-    'cetak' => ['kertas' => 'A4', 'arah' => 'portrait', 'margin' => 15, 'huruf' => 'Open Sans', 'ukuran' => 10],
+    'cetak' => ['kertas' => 'A4', 'arah' => 'portrait', 'margin' => 15, 'huruf' => 'Kombinasi', 'ukuran' => 10.5],
     // Blok tanda tangan untuk setiap jenis cetakan. Nama diambil dari menu Pengurus sesuai masa bakti, atau diisi manual.
     'ttd' => array_fill_keys(['laporan_keuangan', 'laporan_pendukung', 'kartu_anggota', 'bukti_kas', 'daftar_shu', 'daftar_pencairan'], [
         'tempat' => env('KOP_KOTA', 'Purwokerto'), 'gambar' => true, 'tinggi' => 22, 'kolom' => [

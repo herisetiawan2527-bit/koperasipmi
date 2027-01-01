@@ -6,7 +6,9 @@
         "dev": "vite"
     },
     "devDependencies": {
-        "@fontsource-variable/archivo": "^6.0.2",
+        "@fontsource-variable/montserrat": "^6.0.2",
+        "@fontsource-variable/open-sans": "^6.0.2",
+        "@fontsource-variable/roboto": "^6.0.1",
         "@tailwindcss/vite": "^4.0.0",
         "alpinejs": "^3.15.0",
         "chart.js": "^4.5.0",

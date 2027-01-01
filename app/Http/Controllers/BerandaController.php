@@ -59,7 +59,8 @@ class BerandaController extends Controller
             'shu' => $setahun('pendapatan', 1) - $setahun('beban', -1), 'menunggu' => $menunggu, 'anggota' => $anggota, 'jurnal' => $jurnal, 'masalah' => $pemeriksa->periksa(),
             'tunggak' => ['total' => $tunggak->sum('total'), 'orang' => $tunggak->pluck('anggota.id')->unique()->count(), 'pinjaman' => Pinjaman::where('status', 'Berjalan')->whereHas('tunggakan')->count()],
             'lewat' => ['total' => (int) $lewat->sum(fn ($t) => $t->nominal - $t->pokok_dibayar), 'n' => $lewat->count()],
-            'grafik' => ['label' => array_map(fn ($m) => tgl("$m-01", 'M y'), $deret), 'seri' => [['Pendapatan', $pendapatan], ['Beban', $beban]]],
+            'grafik' => ['label' => array_map(fn ($m) => tgl("$m-01", 'M Y'), $deret), 'seri' => [['Pendapatan', $pendapatan], ['Beban', $beban]]],
+            'donat' => ['label' => ['Aktif '.(int) $anggota->aktif, 'Penabung '.(int) $anggota->penabung, 'Calon '.(int) $anggota->calon], 'nilai' => [(int) $anggota->aktif, (int) $anggota->penabung, (int) $anggota->calon], 'satuan' => 'orang'],
             'ringkas' => $r->user()->boleh('pinjaman.lihat') ? $this->ringkas($r, $kini) : null, 'orang' => Anggota::orderBy('nama')->pluck('nama', 'id'),
             'contoh' => $r->user()->superAdmin() ? $reset->banyakContoh() : 0, 'kosong' => $r->user()->superAdmin() && ! Anggota::exists() && ! $jurnal->debit, 'daftarTunggu' => $r->user()->boleh('pengaturan_pengguna.ubah') ? User::where(['menunggu' => true, 'aktif' => true])->count() : 0,
         ]);

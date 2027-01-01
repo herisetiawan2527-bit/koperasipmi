@@ -1,6 +1,9 @@
-@php($isi = $o['huruf'] === 'Arial' ? 'Arial, Helvetica' : "'{$o['huruf']}', Helvetica")
+@php($gabung = $o['huruf'] === App\Services\Cetak::KOMBINASI)
+@php($isi = $gabung ? "'Open Sans', Helvetica" : ($o['huruf'] === 'Arial' ? 'Arial, Helvetica' : "'{$o['huruf']}', Helvetica"))
+@php($judul = $gabung ? "'Montserrat', Helvetica" : $isi)
+@php($nilai = $gabung ? "'Roboto', Helvetica" : $isi)
 @php($kolom = count($l['kolom']))
-@php($pt = $kolom >= 9 ? $o['ukuran'] - 2.5 : ($kolom >= 6 ? $o['ukuran'] - 1.5 : $o['ukuran'] - .5))
+@php($pt = $kolom >= 9 ? $o['ukuran'] - 2 : ($kolom >= 6 ? $o['ukuran'] - 1 : $o['ukuran'] - .5))
 @php($bobot = array_sum($l['bobot'] ?? []) ?: 1)
 @php($rata = fn ($k) => ['>' => 'n', '^' => 't'][$k[0] ?? ''] ?? '')
 <!DOCTYPE html>
@@ -13,7 +16,7 @@
 @@page { size: {{ $w }}mm {{ $h }}mm; margin: {{ $o['atas'] }}mm {{ $o['kanan'] }}mm {{ max(14, $o['bawah']) }}mm {{ $o['kiri'] }}mm }
 body { font-family: {!! $isi !!}, sans-serif; font-size: {{ $pt }}pt; line-height: 1.35; color: #17120f; margin: 0 }
 @unless ($pdf)
-@@page { @@bottom-left { content: "Dokumen ini dicetak pada aplikasi Koperasi PMI, {{ now()->translatedFormat('j F Y H.i') }} WIB"; font: 7pt Arial; color: #666 } @@bottom-right { content: "Halaman " counter(page) " dari " counter(pages); font: 7pt Arial; color: #666 } }
+@@page { @@bottom-left { content: "Dokumen ini dicetak pada aplikasi Koperasi PMI, {{ now()->translatedFormat('j F Y H.i') }} WIB"; font: 8pt "Open Sans", Arial; color: #666 } @@bottom-right { content: "Halaman " counter(page) " dari " counter(pages); font: 8pt "Open Sans", Arial; color: #666 } }
 @@media screen { html { background: #fff } body { padding: {{ $o['atas'] }}mm {{ $o['kanan'] }}mm {{ $o['bawah'] }}mm {{ $o['kiri'] }}mm; width: {{ $w - $o['kiri'] - $o['kanan'] }}mm; min-height: {{ $h - $o['atas'] - $o['bawah'] }}mm } }
 @endunless
 table { border-collapse: collapse; width: 100% }
@@ -21,10 +24,10 @@ table { border-collapse: collapse; width: 100% }
 .kop .teks { text-align: center; vertical-align: middle; line-height: 1.25 }
 .garis { margin: 6pt 0 12pt; border-top: 1.6pt solid #17120f; height: 1.2pt }
 .garis.ganda { border-bottom: .5pt solid #17120f }
-h1 { font-size: {{ $o['ukuran'] + 3 }}pt; text-align: center; margin: 0 0 2pt; text-transform: uppercase }
-.sub { text-align: center; margin: 0 0 11pt; color: #544c49 }
+h1 { font-family: {!! $judul !!}, sans-serif; font-size: {{ $o['ukuran'] + 4 }}pt; text-align: center; margin: 0 0 2pt; text-transform: uppercase }
+.sub { font-size: {{ $o['ukuran'] }}pt; text-align: center; margin: 0 0 11pt; color: #544c49 }
 .teks-catatan { white-space: pre-wrap; font-size: {{ $o['ukuran'] }}pt }
-.isi { table-layout: fixed }
+.isi { table-layout: fixed; font-family: {!! $nilai !!}, sans-serif }
 .isi thead { display: table-header-group }
 .isi th { background: #f7e4e4; text-align: center; font-size: {{ $pt - .3 }}pt; border: .5pt solid #b9aaa6; padding: 4pt }
 .isi td { border: .5pt solid #d9d0cd; padding: 3pt 4pt; vertical-align: top; overflow-wrap: break-word; word-wrap: break-word }
@@ -42,7 +45,7 @@ h1 { font-size: {{ $o['ukuran'] + 3 }}pt; text-align: center; margin: 0 0 2pt; t
 </style></head><body>
 @php($lebar = min($kop['lebar_logo'] * .2646, ($w - $o['kiri'] - $o['kanan']) * .16))
 <table class="kop"><tr><td style="width:{{ $lebar + 3 }}mm">@if ($logo)<img src="{{ $logo }}" style="width:{{ $lebar }}mm" alt="">@endif</td><td class="teks">
-@foreach ($kop['baris'] as [$teks, $huruf, $ukuran, $tebal])@if ($teks)<div style="font-family:{!! $o['samakan'] ? $isi : ($huruf === 'Arial' ? 'Arial, Helvetica' : "'".e($huruf)."', Helvetica") !!}, sans-serif;font-size:{{ $ukuran }}pt;font-weight:{{ $tebal ? 'bold' : 'normal' }}">{{ $teks }}</div>@endif @endforeach
+@foreach ($kop['baris'] as [$teks, $huruf, $ukuran, $tebal])@if ($teks)<div style="font-family:{!! $o['samakan'] && ! $gabung ? $isi : ($huruf === 'Arial' ? 'Arial, Helvetica' : "'".e($huruf)."', Helvetica") !!}, sans-serif;font-size:{{ $ukuran }}pt;font-weight:{{ $tebal ? 'bold' : 'normal' }}">{{ $teks }}</div>@endif @endforeach
 </td><td style="width:{{ $lebar + 3 }}mm"></td></tr></table>
 @if ($kop['garis'] !== 'tanpa')<div class="garis {{ $kop['garis'] }}"></div>@else<div style="height:10pt"></div>@endif
 <h1>{{ $l['judul_catatan'] ?? $l['judul'] }}</h1><p class="sub">{{ $l['sub'] }}</p>

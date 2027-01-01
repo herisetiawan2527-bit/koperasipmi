@@ -22,4 +22,9 @@ class Anggota extends Model
     public function keluar(): HasMany { return $this->hasMany(AnggotaKeluar::class); }
 
     public function riwayatJenis(): HasMany { return $this->hasMany(RiwayatJenis::class); }
+
+    public function inisial(): string
+    {
+        return collect(preg_split('/\s+/', $this->nama))->take(2)->map(fn ($k) => mb_strtoupper(mb_substr($k, 0, 1)))->join('');
+    }
 }

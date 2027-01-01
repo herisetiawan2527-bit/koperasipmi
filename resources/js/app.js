@@ -1,4 +1,6 @@
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/montserrat';
+import '@fontsource-variable/open-sans';
+import '@fontsource-variable/roboto';
 import Alpine from 'alpinejs';
 
 const token = () => document.querySelector('meta[name=csrf-token]').content;
@@ -288,8 +290,8 @@ async function gambarGrafik() {
     if (!kanvas.length) return;
     const { default: Chart } = await import('chart.js/auto');
     await document.fonts.ready;
-    Chart.defaults.font = { family: 'Archivo Variable, sans-serif', size: 13, weight: 500 };
-    Chart.defaults.color = '#62605e';
+    Chart.defaults.font = { family: 'Open Sans Variable, sans-serif', size: 14, weight: 500 };
+    Chart.defaults.color = '#5d5653';
     const legenda = { position: 'top', align: 'start', labels: { boxWidth: 12, boxHeight: 12 } };
     const tooltip = { callbacks: { label: (c) => ` ${c.dataset.label || c.label}: Rp${ribuan(c.parsed.y ?? c.parsed)}` } };
     kanvas.forEach((k) => {
@@ -297,14 +299,14 @@ async function gambarGrafik() {
         if (d.seri) {
             new Chart(k, {
                 type: 'bar',
-                data: { labels: d.label, datasets: d.seri.map(([label, data], i) => ({ label, data, backgroundColor: ['#c8102e', '#191919'][i] })) },
-                options: { maintainAspectRatio: false, animation: false, plugins: { legend: legenda, tooltip }, scales: { x: { grid: { display: false } }, y: { border: { display: false }, grid: { color: '#dcdbd8' }, ticks: { maxTicksLimit: 5, callback: (v) => `${ribuan(v / 1e6)} jt` } } } },
+                data: { labels: d.label.map((l) => l.split(' ')), datasets: d.seri.map(([label, data], i) => ({ label, data, backgroundColor: ['#0b8578', '#f0a13a'][i], borderRadius: 8 })) },
+                options: { maintainAspectRatio: false, animation: false, plugins: { legend: legenda, tooltip: { callbacks: { ...tooltip.callbacks, title: ([c]) => d.label[c.dataIndex] } } }, scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, font: { size: 13 } } }, y: { border: { display: false }, grid: { color: '#efe8e6' }, ticks: { maxTicksLimit: 5, callback: (v) => `${ribuan(v / 1e6)} jt` } } } },
             });
         } else {
             new Chart(k, {
                 type: 'doughnut',
-                data: { labels: d.label, datasets: [{ data: d.nilai, backgroundColor: ['#c8102e', '#191919', '#e58a98', '#b9b7b3', '#855300', '#12704a'], borderWidth: 3 }] },
-                options: { maintainAspectRatio: false, animation: false, cutout: '66%', plugins: { legend: legenda, tooltip } },
+                data: { labels: d.label, datasets: [{ data: d.nilai, backgroundColor: ['#d3101f', '#2563c9', '#f0a13a', '#0b8578', '#6d4bc3'], borderWidth: 3 }] },
+                options: { maintainAspectRatio: false, animation: false, cutout: '66%', plugins: { legend: { ...legenda, position: 'right' }, tooltip: { callbacks: { label: (c) => ` ${c.label}: ${ribuan(c.parsed)} ${d.satuan ?? ''}` } } } },
             });
         }
     });

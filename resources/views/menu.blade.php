@@ -11,6 +11,6 @@
     @endforeach
 </div>
 <div class="kaki">
-    <div><b>{{ $u->name }}</b><small>{{ $u->peran->nama }}</small></div>
-    <div class="aksi"><a href="/sandi">Ganti password</a><form method="post" action="/keluar-akun">@csrf<button>Keluar</button></form></div>
+    <div class="orang"><span class="ava">{{ mb_strtoupper(mb_substr($u->name, 0, 1)) }}</span><div><b>{{ $u->name }}</b><small>{{ $u->peran->nama }}</small></div></div>
+    <div class="aksi"><a class="btn garis mini" href="/sandi">Ganti password</a><form method="post" action="/keluar-akun">@csrf<button class="btn garis mini">Keluar</button></form></div>
 </div>

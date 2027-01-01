@@ -12,7 +12,7 @@
     <div class="kotak"><h2>Saldo per jenis</h2><x-rinci :baris="[...$jenis->filter(fn ($j) => ! $penabung || $j->kategori === 'kewajiban')->map(fn ($j) => [$j->nama, rp($saldo[$j->id] ?? 0)]), ...($penabung ? [] : [['Sisa pinjaman dan talangan', rp($piutang)]]), ['Total simpanan', rp($saldo->sum()), 1]]"/></div>
 </div>
 @unless ($penabung)
-<div class="kisi k2 jarak">
+<div class="kisi rata jarak">
     <div class="kotak"><h2>Riwayat pinjaman</h2><x-tabel :kolom="['Nomor', 'Jenis / tenor', 'Status', '>Pokok', '>Sisa pokok']" :isi="$pinjaman" kosong="Belum ada riwayat pinjaman.">@foreach ($pinjaman as $p)<tr><td><b>{{ $p->nomor }}</b></td><td>{{ $topup->contains('pinjaman_baru_id', $p->id) ? 'Top up' : 'Baru' }}, {{ $p->angsuran_dibayar }}/{{ $p->tenor }} bln</td><td><x-cap :s="$p->status"/></td><td class="kanan angka">{{ rp($p->pokok) }}</td><td class="kanan angka">{{ rp($p->status === 'Berjalan' ? $p->sisa_pokok : 0) }}</td></tr>@endforeach</x-tabel></div>
     <div class="kotak"><h2>Riwayat talangan</h2><x-tabel :kolom="['Nomor', 'Status', '>Nominal', '>Sisa pokok']" :isi="$talangan" kosong="Belum ada riwayat talangan.">@foreach ($talangan as $t)<tr><td><b>{{ $t->nomor }}</b></td><td><x-cap :s="$t->status"/></td><td class="kanan angka">{{ rp($t->nominal) }}</td><td class="kanan angka">{{ rp($t->status === 'Berjalan' ? $t->nominal - $t->pokok_dibayar : 0) }}</td></tr>@endforeach</x-tabel></div>
 </div>

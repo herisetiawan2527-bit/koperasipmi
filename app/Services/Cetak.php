@@ -23,6 +23,9 @@ class Cetak
 
     public const HURUF = ['Open Sans' => 'OpenSans', 'Montserrat' => 'Montserrat', 'Roboto' => 'Roboto', 'Arial' => null];
 
+    /** Judul Montserrat, teks Open Sans, tabel dan angka Roboto. */
+    public const KOMBINASI = 'Kombinasi';
+
     public function __construct(private Aturan $aturan) {}
 
     /** Pilihan pada panel pratinjau, dengan nilai awal dari Pengaturan. */
@@ -39,7 +42,7 @@ class Cetak
 
         return [
             'kertas' => $pilih('kertas', array_keys(self::KERTAS), $c['kertas']), 'arah' => $pilih('arah', ['portrait', 'landscape'], ($l['lebar'] ?? false) ? 'landscape' : $c['arah']), 'margin' => $margin, ...$sisi,
-            'huruf' => $pilih('huruf', array_keys(self::HURUF), $kop['baris'][0][1] ?? $c['huruf']), 'samakan' => $r->has('huruf') ? $r->boolean('samakan') : true, 'ukuran' => $c['ukuran'], 'setuju' => $r->boolean('setuju') && $r->user()->boleh('laporan.setujui'),
+            'huruf' => $pilih('huruf', [self::KOMBINASI, ...array_keys(self::HURUF)], $c['huruf']), 'samakan' => $r->has('huruf') ? $r->boolean('samakan') : true, 'ukuran' => $c['ukuran'], 'setuju' => $r->boolean('setuju') && $r->user()->boleh('laporan.setujui'),
         ];
     }
 
@@ -72,10 +75,10 @@ class Cetak
         $pdf->setPaper([0, 0, $w, $h], $o['arah']);
         $pdf->render();
         $kanvas = $pdf->getCanvas();
-        $huruf = $pdf->getFontMetrics()->getFont(self::HURUF[$o['huruf']] ? $o['huruf'] : 'Helvetica') ?? $pdf->getFontMetrics()->getFont('Helvetica');
+        $huruf = $pdf->getFontMetrics()->getFont($o['huruf'] === self::KOMBINASI ? 'Open Sans' : (self::HURUF[$o['huruf']] ? $o['huruf'] : 'Helvetica')) ?? $pdf->getFontMetrics()->getFont('Helvetica');
         $y = $kanvas->get_height() - 26;
-        $kanvas->page_text($o['kiri'] / 25.4 * 72, $y, 'Dokumen ini dicetak pada aplikasi Koperasi PMI, '.now()->translatedFormat('j F Y H.i').' WIB', $huruf, 7, [0.4, 0.4, 0.4]);
-        $kanvas->page_text($kanvas->get_width() - $o['kanan'] / 25.4 * 72 - 70, $y, 'Halaman {PAGE_NUM} dari {PAGE_COUNT}', $huruf, 7, [0.4, 0.4, 0.4]);
+        $kanvas->page_text($o['kiri'] / 25.4 * 72, $y, 'Dokumen ini dicetak pada aplikasi Koperasi PMI, '.now()->translatedFormat('j F Y H.i').' WIB', $huruf, 8, [0.4, 0.4, 0.4]);
+        $kanvas->page_text($kanvas->get_width() - $o['kanan'] / 25.4 * 72 - 82, $y, 'Halaman {PAGE_NUM} dari {PAGE_COUNT}', $huruf, 8, [0.4, 0.4, 0.4]);
 
         return response($pdf->output(), 200, ['Content-Type' => 'application/pdf', 'Content-Disposition' => 'attachment; filename="'.$l['nama'].'.pdf"']);
     }
