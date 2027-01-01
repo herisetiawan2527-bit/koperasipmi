@@ -252,7 +252,7 @@ tfoot td{font-weight:680;border-top:1px solid #b9b7b3;border-bottom:0}
 .badan{display:flex;flex-direction:column;min-height:100vh}
 .badan main{width:100%;flex:1}
 .jejak{font-size:14px;color:var(--abu)}
-.kini{margin-left:auto;text-align:right;font-size:14px;color:var(--abu)}
+.hari{margin-left:auto;text-align:right;font-size:14px;color:var(--abu)}
 .tab{display:flex;gap:24px;overflow-x:auto;margin-bottom:20px;border-bottom:1px solid #b9b7b3}
 .tab+.kotak,.tab+.kisi>.kotak{border-top:0;padding-top:0}
 .tab a{padding:9px 0;color:var(--abu);font-weight:560;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
@@ -302,7 +302,7 @@ tr.pos td{background:#f7f7f5;font-weight:640}
 .garis-waktu{display:grid;gap:10px;margin:0;padding:0 0 0 16px;border-left:2px solid var(--garis);list-style:none}
 .garis-waktu li b{display:block}
 }
-@media(max-width:820px){.isian.dua,.isian.tiga{grid-template-columns:minmax(0,1fr)}.kini{display:none}.badan main{padding-bottom:110px}}
+@media(max-width:820px){.isian.dua,.isian.tiga{grid-template-columns:minmax(0,1fr)}.hari{display:none}.badan main{padding-bottom:110px}}
 @media(max-width:640px){.pustaka .angka3{grid-template-columns:minmax(0,1fr)}.sel{justify-content:flex-end}}
 
 /* laporan, pratinjau cetak, dan pengaturan */
