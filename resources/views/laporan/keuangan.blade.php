@@ -1,6 +1,7 @@
 @extends('layout')
 @section('isi')
 @php($q = http_build_query($f))
+<a class="balik" href="/laporan"><x-ikon n="kiri"/>Semua laporan</a>
 <x-judul :h="App\Services\LaporanService::KEUANGAN[$jenis]" :p="($l['sub'] ?? '')">
     @if ($l)<a class="btn garis" href="/laporan/{{ $jenis }}/xlsx?{{ $q }}"><x-ikon n="unduh"/>Ekspor Excel</a>@can('laporan.cetak')<a class="btn" href="/cetak/{{ $jenis }}?{{ $q }}"><x-ikon n="cetak"/>Cetak / PDF</a>@endcan @endif
 </x-judul>

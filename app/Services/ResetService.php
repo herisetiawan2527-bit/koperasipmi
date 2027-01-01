@@ -13,7 +13,7 @@ class ResetService
 {
     private const TABEL = [
         'jadwal_angsuran', 'pembayaran_pinjaman', 'topup', 'pembayaran_talangan', 'talangan', 'pinjaman', 'pencairan_item', 'pencairan', 'transaksi_simpanan', 'transaksi_kas', 'rekonsiliasi',
-        'periode_tutup', 'shu_rincian', 'shu_tahunan', 'catatan_laporan', 'anggota_keluar', 'saldo_awal', 'jurnal_baris', 'jurnal',
+        'periode_tutup', 'shu_rincian', 'shu_tahunan', 'catatan_laporan', 'anggaran', 'anggota_keluar', 'saldo_awal', 'jurnal_baris', 'jurnal',
     ];
 
     public function __construct(private Buku $buku) {}

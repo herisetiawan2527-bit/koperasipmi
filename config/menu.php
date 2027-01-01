@@ -34,13 +34,7 @@ return [
         'shu/pembayaran' => ['Pembayaran', 'shu'],
     ]],
     'laporan' => ['Laporan', 'buku', [
-        'laporan/posisi-keuangan' => ['Posisi keuangan', 'laporan'],
-        'laporan/hasil-usaha' => ['Hasil usaha', 'laporan'],
-        'laporan/arus-kas' => ['Arus kas', 'laporan'],
-        'laporan/perubahan-ekuitas' => ['Perubahan ekuitas', 'laporan'],
-        'laporan/catatan' => ['Catatan', 'laporan'],
-        'laporan/daftar-jurnal' => ['Daftar jurnal', 'laporan'],
-        'laporan/pendukung' => ['Laporan pendukung', 'laporan'],
+        'laporan' => ['Semua laporan', 'laporan'],
     ]],
     'pengaturan' => ['Pengaturan', 'atur', [
         'pengaturan/aturan' => ['Aturan koperasi', 'pengaturan_umum'],

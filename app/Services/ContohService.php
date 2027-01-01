@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Http\Controllers\AnggotaController;
+use App\Models\Anggaran;
 use App\Models\Anggota;
 use App\Models\JenisSimpanan;
 use App\Models\Jurnal;
@@ -92,6 +93,7 @@ class ContohService
             }
         }
         $this->antrean($jadi, $kini);
+        $this->anggaran();
         Anggota::query()->update(['contoh' => true]);
     }
 
@@ -295,6 +297,17 @@ class ContohService
         $t = $this->orang[$k]->talangan()->where('status', 'Berjalan')->sole();
         $tanggal = $t->pokok_dibayar ? $this->tgl(6, 6) : ($k === 'lia' ? $this->tgl(2, 6) : $this->tgl(5, 27));
         $this->talangan->bayar($t->id, $pokok, $this->talangan->hitung($t, $tanggal)['jasa'], $tanggal, '1102');
+    }
+
+    /** Anggaran hasil RAT untuk tahun-tahun yang dilewati data contoh. */
+    private function anggaran(): void
+    {
+        $isi = ['4101' => 10_500_000, '4102' => 660_000, '4103' => 60_000, '5104' => 240_000, '5110' => 1_500_000, '5112' => 750_000, '5113' => 1_200_000, '5101' => 1_500_000];
+        foreach (range((int) $this->awal->year, (int) $this->akhir->year) as $i => $tahun) {
+            foreach ($isi as $kode => $n) {
+                Anggaran::insert(['tahun' => $tahun, 'akun_kode' => (string) $kode, 'nominal' => (int) round($n * (1 + $i * 0.05), -4), 'created_at' => now(), 'updated_at' => now()]);
+            }
+        }
     }
 
     /** Pengajuan yang belum diputuskan, supaya antrean Ketua dan Bendahara ada isinya. */

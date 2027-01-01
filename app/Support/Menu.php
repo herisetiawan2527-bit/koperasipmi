@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\User;
+use App\Services\LaporanService;
 
 /** Menu yang boleh dilihat seorang pengguna, sesuai izin dan cakupan perannya. */
 final class Menu
@@ -31,6 +32,9 @@ final class Menu
     public static function posisi(string $alamat): array
     {
         [$grup, $anak] = [...explode('/', $alamat), '', ''];
+        if ($grup === 'laporan') {
+            return [$grup, 'Laporan', $anak === 'anggaran' ? 'Isi anggaran' : (LaporanService::daftar()[$anak][0] ?? 'Semua laporan')];
+        }
         $m = config("menu.$grup");
 
         return $m && isset($m[2]["$grup/$anak"]) ? [$grup, $m[0], $m[2]["$grup/$anak"][0]] : [null, null, null];

@@ -144,9 +144,10 @@ Route::middleware('auth')->group(function () use ($jendela) {
         // Laporan
         Route::middleware('izin:laporan.lihat')->group(function () {
             Route::post('laporan/catatan', [LaporanController::class, 'simpanCatatan'])->middleware('izin:laporan.tambah|laporan.ubah');
-            Route::get('laporan/daftar-jurnal', [LaporanController::class, 'pendukung']);
-            Route::get('laporan/pendukung/{jenis?}', [LaporanController::class, 'pendukung']);
-            Route::get('laporan/{jenis}', [LaporanController::class, 'keuangan']);
+            Route::get('laporan', [LaporanController::class, 'index']);
+            Route::get('laporan/anggaran', [LaporanController::class, 'anggaran']);
+            Route::post('laporan/anggaran', [LaporanController::class, 'simpanAnggaran'])->middleware('izin:laporan.tambah|laporan.ubah');
+            Route::get('laporan/{jenis}', [LaporanController::class, 'lihat']);
         });
 
         // Pengaturan

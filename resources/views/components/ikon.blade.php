@@ -23,6 +23,16 @@
     'sampah' => 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6',
     'unduh' => 'M12 4v11M7 11l5 5 5-5M5 20h14',
     'tambah' => 'M12 5v14M5 12h14',
+    'gedung' => 'M3 21h18M4 10h16L12 4zM6 10v8M10 10v8M14 10v8M18 10v8M5 18h14',
+    'tukar' => 'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4',
+    'lapis' => 'M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5',
+    'denyut' => 'M3 12h4l2.5-6 4.5 12 2.5-6H21',
+    'kalender' => 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h.01M12 14h.01M16 14h.01',
+    'salin' => 'M9 9h11v11H9zM15 9V4H4v11h5',
+    'label' => 'M4 4h8l8 8-8 8-8-8zM8.5 8.5h.01',
+    'kotak' => 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9',
+    'kanan' => 'M9 6l6 6-6 6',
+    'kiri' => 'M15 6l-6 6 6 6',
     'hitung' => 'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',
 ])
 <svg {{ $attributes->merge(['class' => 'i']) }} viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $jalur[$n] }}"/></svg>

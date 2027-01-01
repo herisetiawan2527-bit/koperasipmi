@@ -33,10 +33,10 @@ Aplikasi terbuka di `http://alamat-server:8080`. Masuk dengan `ADMIN_USERNAME` d
 | Pinjaman | Simulasi, Pengajuan, Persetujuan, Angsuran, Top up, Talangan |
 | Kas dan bank | Penerimaan, Pengeluaran, Setor/tarik bank, Cocokkan saldo, Jurnal umum |
 | SHU | Pengaturan, Perhitungan, Pengesahan, Pembayaran |
-| Laporan | Posisi keuangan, Hasil usaha, Arus kas, Perubahan ekuitas, Catatan, Daftar jurnal, Laporan pendukung |
+| Laporan | Satu halaman berisi 34 laporan: Laporan utama, Rekapan simpanan, Pinjaman dan talangan, Anggota dan SHU, Buku dan jurnal, Daftar rincian, serta ringkasan dan grafik |
 | Pengaturan | Aturan koperasi, Unit kerja, Kop dan logo, Pengurus koperasi, Blok tanda tangan, Daftar akun, Pengguna, Peran dan izin, Tutup buku, Log aktivitas, Impor saldo awal, Cadangan data |
 
-Setiap laporan bisa dilihat di layar, dicetak, diunduh sebagai PDF (A4 atau F4), dan diekspor ke Excel.
+Setiap laporan bisa dilihat di layar, dicetak, diunduh sebagai PDF (A4 atau F4), dan diekspor ke Excel. Realisasi anggaran memakai rencana RAT yang diisi dari tombol Isi anggaran. Batas sehat pada Analisa keuangan ada di `config/laporan.php` dan perlu dicocokkan dengan Dinas Koperasi.
 
 ## Aturan akuntansi
 

@@ -35,12 +35,11 @@ class LaporanService
         'perubahan-ekuitas' => 'Laporan perubahan ekuitas', 'catatan' => 'Catatan atas laporan keuangan',
     ];
 
-    /** Laporan pendukung: judul tombol dan jenis blok tanda tangannya. */
-    public const PENDUKUNG = [
-        'daftar-jurnal' => ['Daftar jurnal', 'laporan_pendukung'], 'buku-besar' => ['Buku besar', 'laporan_pendukung'], 'neraca-saldo' => ['Neraca saldo', 'laporan_pendukung'],
-        'kartu-anggota' => ['Kartu anggota', 'kartu_anggota'], 'rekap' => ['Rekap simpanan dan pinjaman', 'laporan_pendukung'], 'umur-tunggakan' => ['Umur tunggakan', 'laporan_pendukung'],
-        'anggota-masuk-keluar' => ['Anggota masuk/keluar', 'laporan_pendukung'], 'daftar-shu' => ['Daftar SHU', 'daftar_shu'], 'daftar-pencairan' => ['Daftar pencairan', 'daftar_pencairan'], 'bukti-kas' => ['Bukti kas', 'bukti_kas'],
-    ];
+    /** Semua laporan pada halaman Laporan: [kunci => [judul, keterangan, ikon, blok tanda tangan]]. */
+    public static function daftar(): array
+    {
+        return array_merge(...array_column(config('laporan.kelompok'), 1));
+    }
 
     private array $akun;
 
@@ -52,11 +51,11 @@ class LaporanService
             'daftar-jurnal' => $this->daftarJurnal($r, (string) ($f['sumber'] ?? ''), trim((string) ($f['cari'] ?? ''))), 'buku-besar' => $this->bukuBesar($r, (string) ($f['akun'] ?? KodeAkun::KAS)), 'neraca-saldo' => $this->neracaSaldo($r),
             'kartu-anggota' => $this->kartu($r, (int) ($f['anggota_id'] ?? 0)), 'rekap' => $this->rekap($r), 'umur-tunggakan' => $this->umur($r), 'anggota-masuk-keluar' => $this->masukKeluar($r),
             'daftar-shu' => $this->shu($r, (int) ($f['tahun_shu'] ?? $f['tahun'] ?? app(ShuService::class)->tahunKerja()), (bool) ($f['saring_bayar'] ?? false)), 'daftar-pencairan' => $this->pencairan($r), 'bukti-kas' => $this->buktiKas($r),
-            'tunggakan-simpanan' => $this->tunggakanSimpanan((int) ($f['jenis'] ?? 0), (string) ($f['sampai'] ?? '')),
-            default => throw new Ditolak('Laporan tidak ditemukan.'),
+            'tunggakan-simpanan' => $this->tunggakanSimpanan((int) ($f['jenis'] ?? 0), (string) ($f['sampai'] ?? ''), $r),
+            default => app(RincianLaporan::class)->buat($this, $jenis, $f, $r),
         };
 
-        return $isi + ['ttd' => self::PENDUKUNG[$jenis][1] ?? (isset(self::KEUANGAN[$jenis]) ? 'laporan_keuangan' : 'laporan_pendukung'), 'tanggal' => $r->sampai, 'jenis' => $jenis, 'nama' => "$jenis-{$r->kunci}"];
+        return $isi + ['ttd' => self::daftar()[$jenis][3] ?? 'laporan_pendukung', 'tanggal' => $r->sampai, 'jenis' => $jenis, 'nama' => "$jenis-{$r->kunci}"];
     }
 
     private function bagan(): array
@@ -405,12 +404,12 @@ class LaporanService
             ->whereRaw("IF(p.status = 'Dibatalkan', $penuh, $sisa) + COALESCE(b.n, 0) <> 0")->selectRaw("p.id, p.nomor, p.anggota_id, IF(p.status = 'Dibatalkan', $penuh, $sisa) + COALESCE(b.n, 0) as sisa");
     }
 
-    private function pinjamanPer(string $t): Builder
+    public function pinjamanPer(string $t): Builder
     {
         return $this->sisaPer($t, 'pinjaman', 'p.sisa_pokok', 'p.pokok');
     }
 
-    private function talanganPer(string $t): Builder
+    public function talanganPer(string $t): Builder
     {
         return $this->sisaPer($t, 'talangan', 'p.nominal - p.pokok_dibayar', 'p.nominal');
     }
@@ -443,23 +442,30 @@ class LaporanService
             'baris' => [...$baris, ['_' => 'total', '', '', 'TOTAL REKAP', ...array_map(fn ($i) => (int) array_sum(array_column($baris, $i)), range(3, count($kolom) - 1))]]];
     }
 
-    private function umur(Rentang $r): array
+    /** Setiap pinjaman dan talangan berjalan: [nomor, nama, jenis, jatuh tempo tertua, sisa pokok, hari lewat]. */
+    public function daftarUmur(string $sampai): array
     {
-        $acuan = Carbon::parse($r->sampai);
+        $acuan = Carbon::parse($sampai);
         $daftar = [];
         $nama = Anggota::pluck('nama', 'id');
         // Angsuran yang baru dibayar sesudah tanggal acuan masih dihitung terbuka pada tanggal itu.
-        $tempo = DB::table('jadwal_angsuran as j')->leftJoin('pembayaran_pinjaman as b', 'b.id', '=', 'j.pembayaran_id')->where(fn ($q) => $q->where('j.status', 'belum')->orWhere('b.tanggal', '>', $r->sampai))
+        $tempo = DB::table('jadwal_angsuran as j')->leftJoin('pembayaran_pinjaman as b', 'b.id', '=', 'j.pembayaran_id')->where(fn ($q) => $q->where('j.status', 'belum')->orWhere('b.tanggal', '>', $sampai))
             ->groupBy('j.pinjaman_id')->selectRaw('j.pinjaman_id, MIN(j.jatuh_tempo) as t')->pluck('t', 'pinjaman_id');
-        foreach ($this->pinjamanPer($r->sampai)->get() as $p) {
-            $daftar[] = [$p->nomor, $nama[$p->anggota_id], 'Pinjaman', $tempo[$p->id] ?? $r->sampai, (int) $p->sisa];
+        foreach ($this->pinjamanPer($sampai)->get() as $p) {
+            $daftar[] = [$p->nomor, $nama[$p->anggota_id], 'Pinjaman', $tempo[$p->id] ?? $sampai, (int) $p->sisa];
         }
-        foreach ($this->talanganPer($r->sampai)->addSelect('p.jatuh_tempo')->get() as $t) {
+        foreach ($this->talanganPer($sampai)->addSelect('p.jatuh_tempo')->get() as $t) {
             $daftar[] = [$t->nomor, $nama[$t->anggota_id], 'Talangan', $t->jatuh_tempo, (int) $t->sisa];
         }
+
+        return array_map(fn ($d) => [...$d, max(0, (int) Carbon::parse($d[3])->diffInDays($acuan, false))], $daftar);
+    }
+
+    private function umur(Rentang $r): array
+    {
+        $daftar = $this->daftarUmur($r->sampai);
         $baris = $kelompok = [];
-        foreach ($daftar as [$nomor, $nama, $jenis, $tempo, $sisa]) {
-            $h = max(0, (int) Carbon::parse($tempo)->diffInDays($acuan, false));
+        foreach ($daftar as [$nomor, $nama, $jenis, $tempo, $sisa, $h]) {
             $u = $h === 0 ? 'Lancar' : ($h <= 30 ? '1-30' : ($h <= 60 ? '31-60' : ($h <= 90 ? '61-90' : '> 90')));
             $kelompok[$u] = ($kelompok[$u] ?? 0) + $sisa;
             $baris[] = [$nomor, $nama, $jenis, tgl($tempo), "$h hari", $u, $sisa, $h];
@@ -516,9 +522,9 @@ class LaporanService
         return ['judul' => 'Daftar Bukti Kas dan Bank', 'sub' => "Periode {$r->label}", 'kolom' => $kolom, 'bobot' => [1.2, 1.2, 1.5, 2.5, 1.3, 1], 'baris' => [...($baris ?: $this->kosong($kolom, 'Belum ada transaksi kas atau bank pada periode ini', 3)), ['_' => 'total', '', '', '', 'TOTAL NILAI TRANSAKSI', (int) array_sum(array_column($baris, 4)), '']]];
     }
 
-    private function tunggakanSimpanan(int $id, string $sampai): array
+    private function tunggakanSimpanan(int $id, string $sampai, Rentang $r): array
     {
-        $sampai = preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $sampai) ? $sampai : substr(hari_ini(), 0, 7);
+        $sampai = preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $sampai) ? $sampai : substr($r->sampai, 0, 7);
         $s = app(TunggakanService::class);
         $j = $s->aturan()->firstWhere('id', $id) ?? $s->aturan()->first() ?? throw new Ditolak('Tidak ada simpanan bulanan.');
         $no = 0;

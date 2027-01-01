@@ -102,7 +102,7 @@ class HalamanTest extends TestCase
         $this->actingAs($this->orang('super_admin'));
         app(ShuService::class)->simpanDraf(2026);
         $q = 'mode=tahun&tahun=2026&anggota_id='.Anggota::where('nama', 'Tri Wahyuningsih')->value('id');
-        foreach ([...array_keys(LaporanService::KEUANGAN), ...array_keys(LaporanService::PENDUKUNG)] as $j) {
+        foreach (array_keys(LaporanService::daftar()) as $j) {
             $this->get("/cetak/$j/lembar?$q")->assertOk()->assertSee('KOPERASI USAHA BERSAMA');
             $this->assertStringStartsWith('%PDF', $this->get("/cetak/$j/pdf?$q&kertas=F4")->assertOk()->getContent(), $j);
             $this->get("/laporan/$j/xlsx?$q")->assertOk()->assertDownload();
@@ -113,6 +113,42 @@ class HalamanTest extends TestCase
         $akun = app(LaporanService::class)->angkaPosisi('2026-12-31')['akun'];
         $arus = collect(app(LaporanService::class)->buat('arus-kas', ['mode' => 'tahun', 'tahun' => 2026])['baris']);
         $this->assertContains($akun['1101']->saldo + $akun['1102']->saldo, $arus->last());
+    }
+
+    /** Jumlah di setiap rekapan dan daftar rincian harus sama dengan saldo buku besarnya, di akhir tahun maupun di tengah tahun. */
+    public function test_rekapan_sama_dengan_buku_besar(): void
+    {
+        $l = app(LaporanService::class);
+        foreach (['2026-12-31', '2026-07-17', '2026-03-31'] as $sampai) {
+            $f = ['mode' => 'tanggal', 'dari' => '2026-02-10', 'sampai' => $sampai];
+            $akhir = fn (string $j, int $i, string $gaya = 'total') => collect($l->buat($j, $f)['baris'])->last(fn ($b) => ($b['_'] ?? '') === $gaya)[$i];
+            $a = $l->angkaPosisi($sampai)['akun'];
+            $simpanan = (int) $a->whereIn('kode', \App\Models\JenisSimpanan::pluck('akun_kode'))->sum('saldo');
+            $this->assertGreaterThan(0, $simpanan);
+            $this->assertSame([$simpanan, $simpanan], [$akhir('rekap-simpanan', 6), $akhir('simpanan-per-jenis', 5)]);
+            $this->assertSame($simpanan, collect($akhir('simpanan-per-unit', 0) === 'TOTAL' ? $l->buat('simpanan-per-unit', $f)['baris'] : [])->last()[7]);
+            $this->assertSame([$a['1201']->saldo, $a['1203']->saldo], [$akhir('daftar-pinjaman', 6), $akhir('daftar-talangan', 7)]);
+            $this->assertSame((int) $a->where('pos', 'kas')->sum('saldo'), $akhir('rekap-kas', 5));
+            $this->assertSame((int) $a->where('kelompok', 'kewajiban')->sum('saldo'), $akhir('daftar-utang', 5));
+            $this->assertSame((int) $a->where('pos', 'aset_tetap')->sum('saldo'), $akhir('daftar-aset-tetap', 4));
+        }
+        // Setoran dua belas bulan sama dengan kolom setoran di rekap satu tahun.
+        $f = ['mode' => 'tahun', 'tahun' => 2026];
+        $this->assertSame(collect($l->buat('rekap-simpanan', $f)['baris'])->last()[4], collect($l->buat('setoran-bulanan', $f)['baris'])->last()[13]);
+        $r = app(\App\Services\RincianLaporan::class)->ringkasan($l);
+        $kas = fn (string $t) => (int) $l->saldoAkun(null, $t)->where('pos', 'kas')->sum('saldo');
+        $awal = \Illuminate\Support\Carbon::parse(hari_ini())->startOfMonth()->subMonths(11)->subDay()->toDateString();
+        $this->assertSame($kas(hari_ini()) - $kas($awal), array_sum($r['grafik']['seri'][0][1]) - array_sum($r['grafik']['seri'][1][1]));
+    }
+
+    public function test_anggaran_diisi_lewat_halaman(): void
+    {
+        $this->actingAs($this->orang('pengawas'))->get('/laporan/anggaran?tahun=2026')->assertOk()->assertDontSee('Simpan anggaran');
+        $this->postJson('/laporan/anggaran', ['tahun' => 2026, 'nominal' => ['4101' => '1']])->assertForbidden();
+        $this->actingAs($this->orang('bendahara'))->postJson('/laporan/anggaran', ['tahun' => 2026, 'nominal' => ['4101' => '9.000.000', '5110' => '1.000.000', '5101' => '', '1101' => '5.000']])->assertOk();
+        $this->assertSame([4101 => 9_000_000, 5110 => 1_000_000], \App\Models\Anggaran::where('tahun', 2026)->orderBy('akun_kode')->pluck('nominal', 'akun_kode')->map(fn ($n) => (int) $n)->all());
+        $b = collect(app(LaporanService::class)->buat('realisasi-anggaran', ['mode' => 'tahun', 'tahun' => 2026])['baris'])->last();
+        $this->assertSame(8_000_000, $b[1]);
     }
 
     public function test_keputusan_lewat_halaman(): void

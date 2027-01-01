@@ -3,7 +3,7 @@
 @php($judul = $gabung ? "'Montserrat', Helvetica" : $isi)
 @php($nilai = $gabung ? "'Roboto', Helvetica" : $isi)
 @php($kolom = count($l['kolom']))
-@php($pt = $kolom >= 9 ? $o['ukuran'] - 2 : ($kolom >= 6 ? $o['ukuran'] - 1 : $o['ukuran'] - .5))
+@php($pt = $kolom >= 13 ? $o['ukuran'] - 3 : ($kolom >= 9 ? $o['ukuran'] - 2 : ($kolom >= 6 ? $o['ukuran'] - 1 : $o['ukuran'] - .5)))
 @php($bobot = array_sum($l['bobot'] ?? []) ?: 1)
 @php($rata = fn ($k) => ['>' => 'n', '^' => 't'][$k[0] ?? ''] ?? '')
 <!DOCTYPE html>
@@ -52,7 +52,7 @@ h1 { font-family: {!! $judul !!}, sans-serif; font-size: {{ $o['ukuran'] + 4 }}p
 @isset($l['teks'])<div class="teks-catatan">{{ $l['teks'] }}</div>@endisset
 @if ($l['kolom'])
 <table class="isi"><thead><tr>@foreach ($l['kolom'] as $i => $k)<th style="width:{{ round($l['bobot'][$i] / $bobot * 100, 2) }}%">{{ ltrim($k, '>^') }}</th>@endforeach</tr></thead><tbody>
-@foreach ($l['baris'] as $b)@php($g = $b['_'] ?? '')<tr class="{{ $g === 'sub' ? 'sub-total' : $g }}">@foreach ($l['kolom'] as $i => $k)@php($v = $b[$i] ?? '')<td class="{{ is_int($v) ? 'n' : $rata($k) }}{{ is_string($v) && str_starts_with($v, '   ') ? ' menjorok' : '' }}">{!! is_int($v) ? rp($v) : nl2br(e(trim($v))) !!}</td>@endforeach</tr>@endforeach
+@foreach ($l['baris'] as $b)@php($g = $b['_'] ?? '')<tr class="{{ $g === 'sub' ? 'sub-total' : $g }}">@foreach ($l['kolom'] as $i => $k)@php($v = $b[$i] ?? '')<td class="{{ is_int($v) ? 'n' : $rata($k) }}{{ is_string($v) && str_starts_with($v, '   ') ? ' menjorok' : '' }}">{!! is_int($v) ? (($l['polos'] ?? false) ? number_format($v, 0, ',', '.') : rp($v)) : nl2br(e(trim($v))) !!}</td>@endforeach</tr>@endforeach
 </tbody></table>
 @endif
 <table class="ttd"><tr><td colspan="{{ count($orang) }}" style="text-align:right;padding-bottom:8pt">{{ $ttd['tempat'] }}, {{ tgl(hari_ini(), 'j F Y') }}</td></tr><tr>
